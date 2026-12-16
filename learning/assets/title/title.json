@@ -1,0 +1,47 @@
+{
+  "crown" : {
+    "h" : 386,
+    "s" : 0.55820000000000003,
+    "src" : "assets\/title\/crown.webp",
+    "w" : 534,
+    "x" : 1271,
+    "y" : 445.69999999999999
+  },
+  "grumble" : {
+    "h" : 526,
+    "s" : 0.55820000000000003,
+    "src" : "assets\/title\/grumble.webp",
+    "w" : 455,
+    "x" : 1009,
+    "y" : 452
+  },
+  "h" : 941,
+  "logo" : {
+    "h" : 338,
+    "src" : "assets\/title\/logo.webp",
+    "w" : 772,
+    "x" : 866,
+    "y" : 134
+  },
+  "plate" : {
+    "h" : 941,
+    "src" : "assets\/title\/plate.webp",
+    "w" : 1672
+  },
+  "w" : 1672,
+  "zippy" : {
+    "h" : 1052,
+    "s" : 0.55820000000000003,
+    "src" : "assets\/title\/zippy.webp",
+    "w" : 1081,
+    "x" : 245.80000000000001,
+    "y" : 82.900000000000006
+  },
+  "zippyGrip" : {
+    "h" : 92,
+    "src" : "assets\/title\/zippy-grip.webp",
+    "w" : 70,
+    "x" : 255,
+    "y" : 102
+  }
+}

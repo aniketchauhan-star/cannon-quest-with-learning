@@ -1,0 +1,94 @@
+CANNON QUEST: THE VOICE SCRIPT
+24 lines, about 2 minutes to read
+
+Every line in the game is said in one real person's voice: yours, or a teammate's. No AI voice.
+
+HOW TO RECORD
+- One person reads all the lines, in their own natural voice.
+- A quiet room with soft things in it (curtains, a bed, a sofa). Not a bathroom or an empty room:
+  they echo. Fan and AC off, door shut, phone on silent.
+- Use the phone's voice recorder (Voice Memos on iPhone, Recorder on Android).
+  Hold it about a hand-span (15-20 cm) from your mouth, a little below it, and keep it still.
+- Read the lines below in this order, in one go. Wait about 2 seconds after each line.
+- Stumbled? Pause, then say the WHOLE line again. The last take of a line is the one used.
+- Say x as the letter: "ex".
+- Talk to the player like a friend, not like reading. Smile on the happy lines: it can be heard.
+- Send the file as it is (AirDrop, Google Drive, or WhatsApp as a DOCUMENT).
+  Not as a WhatsApp voice note: that squeezes the sound.
+- Then put it in the game folder, in recordings/, and say which file it is.
+
+THE LINES
+
+ 1. We’ve balanced equations to collect crowns.
+    (the learning section, Zippy’s Crown Quest, has just ended: the empty deck shows, before the welcome; warm and encouraging)
+
+ 2. Now, let’s use what we’ve learned to free x!
+    (straight after voBridge1, still before the welcome: the cannon game is about to start; excited, inviting)
+
+ 3. Welcome to Cannon Quest!
+    (the cannon game begins: after the learning section and its two lines, or as soon as Play is tapped without them; excited, inviting)
+
+ 4. Let’s free x!
+    (Play again: the first equation comes back (no how-to-play this time); excited, inviting)
+
+ 5. Here’s the equation.
+    (first game: the spotlight is on the equation; calm and clear, like showing a friend)
+
+ 6. This is your cannon.
+    (first game: the spotlight is on the cannon; calm and clear, like showing a friend)
+
+ 7. These are your orbs.
+    (first game: the spotlight is on the orbs in the tray; calm and clear, like showing a friend)
+
+ 8. Tap the −5 orb to free x!
+    (first game: a hand taps the -5 orb; once tapped it flies into the cannon; calm and clear, like showing a friend; say −5 as "minus five")
+
+ 9. Now tap FIRE!
+    (first game: the -5 is in the cannon; a hand taps the FIRE button; calm and clear, like showing a friend)
+
+10. Here comes the next one!
+    (a new equation comes; excited, inviting)
+
+11. Another x is trapped. Free it!
+    (a new equation comes; excited, inviting)
+
+12. Load up and fire!
+    (a new equation comes; excited, inviting)
+
+13. Last one. Make it count!
+    (the last equation comes; excited, inviting)
+
+14. Boom! x is free!
+    (the shot worked: x jumps out of the cage; big and happy: celebrate!)
+
+15. You did it!
+    (the shot worked: x jumps out of the cage; big and happy: celebrate!)
+
+16. Brilliant shot!
+    (the shot worked: x jumps out of the cage; big and happy: celebrate!)
+
+17. Awesome shot!
+    (the shot worked: x jumps out of the cage; big and happy: celebrate!)
+
+18. Oh no! x is still trapped.
+    (the shot missed: x is still in the cage (a retry comes next); gentle and kind, never like "wrong")
+
+19. Not quite! Try again.
+    (the shot missed: the same equation comes back for one more try (no hint: the player works it out again); warm and encouraging)
+
+20. x is still locked in!
+    (the retry missed too: x is still in the cage (the game shows the way next); gentle and kind, never like "wrong")
+
+21. Watch how it’s done.
+    (the second try missed too: the game shows the way, firing the right orbs itself; calm and clear, like showing a friend)
+
+22. Amazing! You freed x every time!
+    (the end: the player freed x every time; big and happy: celebrate!)
+
+23. Great job! You freed x in most rounds.
+    (the end: the player freed x most times; big and happy: celebrate!)
+
+24. Good try! Play again to free them all.
+    (the end: the player freed x only a few times; warm and encouraging)
+
+(Made by: python3 tools/vo_split.py --script, from tools/vo_lines.json and locales/locales.json.)

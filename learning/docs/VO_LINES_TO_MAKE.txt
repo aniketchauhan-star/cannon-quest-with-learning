@@ -1,0 +1,161 @@
+THE NEW TEXT OF 2026-11-19: 115 LINES, RECORDED THE SAME DAY
+============================================================
+The user recorded them as part 1.mp3, part 2.mp3 and part 3.mp3 (game folder), in this order;
+they are in the game now (docs/VOICEOVER.md, "The new text of 2026-11-19"). To record a part
+again, read it in this order and cut it with its command below.
+
+The game's dialogue was reworded on 2026-11-19. 115 lines have new words, so their old clips
+were taken out (they are in git, commit d398223). They are read in the same voice as the rest
+of the game, in THIS order, one file per part (each part is under 4 minutes; a part that runs
+over can go on in a second file, "part 1 (1).mp3"), and cut part by part:
+
+    ~/.cache/crown-quest/venv/bin/python tools/vo_split.py "part 1.mp3" vo001 vo002 vo004 vo005 vo006 vo007 vo016 vo019 vo014 vo013 vo018 vo017 vo021 vo020 vo010 vo011 vo012 vo023 vo024 vo025 vo027 vo029 vo030 vo031 vo032 vo033 vo034 vo035 vo036 vo316 vo317 vo320 vo318 vo352 vo353 vo322 vo053 vo054 vo068
+    ~/.cache/crown-quest/venv/bin/python tools/vo_split.py "part 2.mp3" vo069 vo071 vo323 vo072 vo325 vo075 vo076 vo354 vo367 vo366 vo082 vo134 vo085 vo326 vo086 vo328 vo090 vo092 vo327 vo095 vo099 vo333 vo106 vo104 vo330 vo400 vo109 vo332 vo108 vo111 vo113 vo114 vo338 vo119 vo335 vo116 vo336 vo356
+    ~/.cache/crown-quest/venv/bin/python tools/vo_split.py "part 3.mp3" vo351 vo126 vo127 vo128 vo357 vo131 vo132 vo135 vo339 vo344 vo138 vo139 vo141 vo340 vo144 vo342 vo146 vo149 vo151 vo150 vo152 vo359 vo361 vo154 vo363 vo157 vo158 vo345 vo348 vo161 vo163 vo346 vo165 vo166 vo380 vo381 vo382 vo314
+    ~/.cache/crown-quest/venv/bin/python tools/vo_build.py tools/split_out/split.zip
+
+Numbers and maths are written as words, the way to say them (LHS and RHS as the letters
+L H S and R H S).
+
+Not in the list: 14 lines whose words did not change, only their punctuation (for example
+"Now, let's check 10." is now "Now let's check 10."). Their recordings still say exactly the
+right words, so they stay. To re-record them anyway, for the new "!" endings:
+    vo022  Wait! This crown has two coins beside it.
+    vo050  Brilliant! You labelled every part!
+    vo051  This equation has one variable, x.
+    vo087  Phew! Good thing we checked!
+    vo089  Now let's try six.
+    vo101  Try another value!
+    vo107  Now let's check eight.
+    vo118  Now let's check ten.
+    vo120  Now let's check twelve.
+    vo368  So, x equals six is the solution!
+    vo369  So, x equals seven is the solution!
+    vo370  So, x equals eight is the solution!
+    vo371  So, x equals fifteen is the solution!
+    vo383  Not quite!
+
+
+PART 1  (39 lines: vo001 to vo068)
+
+Meet Zippy! He's spotted a golden crown!
+But Grumble guards the treasure.
+If the balance tips, the alarm will wake him!
+Let's swap the crown without tipping the balance!
+Each coin weighs one unit.
+Which bar should Zippy choose?
+Another crown! Let's collect it!
+One more crown! Grumble's still asleep!
+Perfect swap! Both weigh five units!
+The crown balances five coins. Try the five-unit bar!
+Perfect! Both weigh seven units!
+The crown balances seven coins. Try the seven-unit bar!
+Perfect! Both weigh four units!
+The crown balances four coins. Try the four-unit bar!
+Oops! Too light! The balance tipped!
+Oops! Too heavy! The balance tipped!
+Give Zippy a gold bar.
+Together, they balance seven coins.
+But Zippy needs to replace only the crown.
+How much does the crown weigh?
+Together, the crown and coins weigh x plus two units.
+So, x plus two equals seven.
+Let's find x to help Zippy swap!
+Here, x represents the crown's mass.
+x is our variable. Its value is unknown.
+x plus two represents the crown and two coins together.
+x is a variable, and two is a constant.
+Together, they form the algebraic expression x plus two.
+The balance shows x plus two equals seven.
+Can you identify these parts in another equation?
+Drag each label to the correct box.
+Now label the L H S and R H S.
+Not quite! x is the unknown value, so it's the variable.
+Four x plus three is on the left. That's the L H S.
+Nineteen is on the right. That's the R H S.
+We usually leave the power one unwritten.
+It has one variable with a highest power of one.
+This is a linear equation in one variable.
+We need x to make both sides equal.
+
+PART 2  (38 lines: vo069 to vo356)
+
+Let's try x equals four. Find the value of each side.
+The L H S is six.
+The R H S is seven.
+Now try x equals five. Find both sides.
+The L H S is seven.
+A value that makes an equation true is its solution. So, x equals five!
+The crown weighs five units. Zippy can swap it!
+Drag the five-unit bar to Zippy, then tap Swap.
+The values differ! The balance tips!
+Both sides are equal! The balance stays level!
+Give Zippy the four-unit bar.
+Find the L H S.
+Add four plus three. Count on: five, six, seven.
+Now find the R H S.
+The R H S is the number on the right of the equals sign.
+The R H S is nine.
+Give Zippy the six-unit bar.
+Add six plus three. Count on: seven, eight, nine.
+The L H S is nine.
+Choose a value for x. Are both sides equal?
+Add five plus four. Count on: six, seven, eight, nine.
+The R H S is eleven.
+Now try x equals five.
+Add eight plus four. Count on: nine, ten, eleven, twelve.
+The L H S is twelve.
+Now try x equals eight.
+Add seven plus four. Count on: eight, nine, ten, eleven.
+The L H S is eleven.
+Now try x equals seven.
+Another crown! Together with two coins, it balances ten coins. Find x!
+Replace x with your value. Compare both sides.
+Add ten plus two. Count on: eleven, twelve.
+The R H S is ten.
+Add eight plus two. Count on: nine, ten.
+The L H S is ten.
+Add twelve plus two. Count on: thirteen, fourteen.
+The L H S is fourteen.
+Guessing could take a while!
+
+PART 3  (38 lines: vo351 to vo314)
+
+Can we solve this without guessing?
+Split twenty-three into eight and fifteen.
+There are eight extra units beside the crown. Let's remove them.
+Remove eight units from both sides.
+Drag an eight-unit bar off each side.
+The crown balances fifteen units. So, x equals fifteen!
+Before swapping, let's check the original equation.
+Add fifteen plus eight to get twenty-three.
+The L H S is twenty-three.
+The R H S is twenty-three.
+The crown weighs fifteen units. Time to swap!
+Give Zippy the fifteen-unit bar, then tap Swap.
+Add twenty-three plus eight to get thirty-one.
+The L H S is thirty-one.
+Add thirty-one plus eight to get thirty-nine.
+The L H S is thirty-nine.
+It worked! Another crown collected, and Grumble's still asleep!
+Two crowns together have a mass of two x.
+Split eighteen into four and fourteen.
+There are four extra units beside the crowns. Let's remove them.
+Remove four units from both sides.
+Drag a four-unit bar off each side.
+Two crowns balance fourteen units.
+But what does one crown weigh?
+Each crown weighs seven units. So, x equals seven!
+Let's check with x equals seven.
+Two times seven equals fourteen. Add four to get eighteen.
+The L H S is eighteen.
+The R H S is eighteen.
+Give Zippy a seven-unit bar, then tap Swap.
+Two times nine equals eighteen. Add four to get twenty-two.
+The L H S is twenty-two.
+One more crown! Give Zippy the other seven-unit bar.
+You've helped Zippy find the crowns' masses. Now try a few equations!
+Your turn! Solve an equation.
+Find x.
+Not quite! Let's solve it together.
+Quest complete! Zippy collected all crowns, and Grumble's still snoring!

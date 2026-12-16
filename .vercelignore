@@ -1,0 +1,29 @@
+# Kept in the folder, never deployed: the source art, design notes, build
+# tools and sources. What is left is what the game loads: index.html, js/,
+# libs/, locales/, assets/ and learning/ (the learning section's own game
+# files), plus CREDITS.md for the licences.
+/art
+/docs
+/tools
+/src
+/claude
+/recordings
+/build.sh
+/CLAUDE.md
+/README.md
+/.gitignore
+/.vercelignore
+# build inputs the game never loads: build.sh embeds the sound effects in js/sfx.js and
+# js/sfx_title.js, and the fonts in index.html (their licences still ship)
+/assets/sfx
+/assets/fonts/*.woff2
+# the learning section's notes, voice scripts, tools and loose source files
+/learning/docs
+/learning/tools
+/learning/*.png
+/learning/*.mp3
+/learning/CLAUDE.md
+/learning/README.md
+/learning/.claude
+/learning/.gitignore
+.DS_Store

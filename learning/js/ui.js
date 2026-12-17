@@ -839,8 +839,9 @@
   // ------------------------------------------------------------------ pacing: Next, → and Back
   // Narrated screens move on by themselves (see CQ.say). The Next button (bottom right) is shown only in
   // practice, once an equation is solved, for the next one (asked 2026-11-23: "no need to tap always in the
-  // next button… need next button only 6 questions"; js/flow.js and activityPractice), and all the time in
-  // a test build (?qa=1). While a line is on it moves on to the next line at once (so do → and PageDown);
+  // next button… need next button only 6 questions"; js/flow.js and activityPractice), at the end of the
+  // sort activity and of the quick recap (asked 2026-12-17: waitForNext in js/activities.js), and all the
+  // time in a test build (?qa=1). While a line is on it moves on to the next line at once (so do → and PageDown);
   // at any other moment it goes on to the next part of the quest (CQ.flow.next). On formula screens Back
   // (or ←) goes back a line.
   CQ.qa = new URLSearchParams(location.search).get("qa") === "1";
@@ -864,8 +865,9 @@
       const promise = new Promise((res) => (this.resolver = res));
       return { id, promise };
     },
-    // The Next button: shown in practice once an equation is solved (and with ?qa=1 from the first chapter
-    // on); hidden on the finale (it has its own buttons).
+    // The Next button: shown in practice once an equation is solved, and once the sort activity and the
+    // quick recap are over (and with ?qa=1 from the first chapter on); hidden on the finale (it has its own
+    // buttons).
     showNext(on) {
       const hidden = this.nextBtn.classList.contains("hidden");
       if (on && hidden) {

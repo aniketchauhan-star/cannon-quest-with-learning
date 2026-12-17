@@ -1169,6 +1169,25 @@
     CQ.fx.confetti(CQ.ui.layer, x || 960, y || 420, 44);
     CQ.audio.play("confetti");
   }
+  // A finished screen stays until the child taps Next (bottom right) or presses →, as practice's equations
+  // do: the sort activity, every card in, and the quick recap, all four labels on x + 4 = 9 (asked
+  // 2026-12-17: "Add next button after the following", with those two screens). The question bar keeps
+  // its last line meanwhile, and the hand taps Next if the child waits. Next goes again at the tap, so a
+  // quick second tap can't skip the screen after (a test build, ?qa=1, keeps it, to jump ahead).
+  async function waitForNext() {
+    CQ.next.showNext(true);
+    const nudge = () => CQ.hand.tapAt(CQ.next.tapPoint());
+    CQ.idle.arm(nudge, 8000);
+    const next = CQ.next.listen();
+    try {
+      await CQ.run.when(next.promise);
+    } finally {
+      CQ.next.unlisten(next.id);
+      if (CQ.idle.fn === nudge) CQ.idle.disarm(); // (after a jump elsewhere, that screen's own help stays)
+      CQ.next.showNext(CQ.qa);
+      if (CQ.hand.active) CQ.hand.stop();
+    }
+  }
   // ms, delay: how long it fades, and after how long (later and slower when the formula screen's dark
   // comes in under it meanwhile, so the scene never shows through in between)
   function closeBoard(wrap, ms, delay) {
@@ -1251,7 +1270,8 @@
     const fromAt = formula ? CQ.centerOf(formula) : null;
     const fromSize = formula ? parseFloat(getComputedStyle(formula).fontSize) : 0;
     // No Next: the child does this one, and it goes on by itself once a pair is in (only practice's 6
-    // equations have a Next button, asked 2026-11-23; a test build (?qa=1) shows it again after a pair)
+    // equations have a Next button, asked 2026-11-23, and the finished sort and recap, asked 2026-12-17;
+    // a test build (?qa=1) shows it again after a pair)
     CQ.next.showNext(false);
     // "Now, can you spot these parts in another equation?": the balance fades out, and x + 2 = 7 with it,
     // and 4x + 3 = 19 comes in where it stood and glides to the middle; then the activity comes in round
@@ -1520,7 +1540,8 @@
       });
     };
     // A pair is in: a moment to look, then the activity goes on by itself (or at once on →). No Next
-    // button (only practice's 6 equations have one: asked 2026-11-23), except in a test build (?qa=1).
+    // button (only practice's 6 equations have one, asked 2026-11-23, and the finished sort and recap,
+    // asked 2026-12-17), except in a test build (?qa=1).
     const lookThenOn = async (ms) => {
       CQ.next.showNext(CQ.qa);
       if (!(ms > 0)) return;
@@ -1784,7 +1805,10 @@
     cards.forEach((cd) => glide(cd, cd.card.linear ? shift : -shift));
     await CQ.run.wait(700);
     praise(); // (the last card in: praise, over a shower of confetti)
-    await CQ.say("", { text: c.done });
+    // the praise said, Next comes in, and the sorted board stays until the child taps it (asked 2026-12-17:
+    // waitForNext); until then it closed by itself after a pause to look
+    await CQ.say("", { text: c.done, hold: 0 });
+    await waitForNext();
     await closeBoard(wrap);
   };
 
@@ -2098,11 +2122,13 @@
     }
     // the whole summary on the one equation, for a good look, all four labels clear again (review,
     // 2026-11-07: "At the end, retain the single equation with all four labels clearly spaced"), x + 4
-    // back to its teal; then on to the next screen by itself
+    // back to its teal; then Next comes in, and the summary stays until the child taps it (asked
+    // 2026-12-17: waitForNext; until then it stayed 3.6 seconds and the game moved on by itself)
     await W(900);
     wrap.querySelectorAll(".settled").forEach((e) => e.classList.remove("settled"));
     tokens.forEach((t) => t.classList.remove("faded"));
-    await W(3600);
+    await W(600);
+    await waitForNext();
     await closeBoard(wrap);
   };
 

@@ -63,7 +63,8 @@
           this.current = id;
           // no Next button: the quest moves on by itself; only practice's 6 equations bring it in, each
           // solved one waiting for its tap (asked 2026-11-23: "no need to tap always in the next button…
-          // need next button only 6 questions"). A test build (?qa=1) keeps it, to jump ahead.
+          // need next button only 6 questions"), and the end of the sort activity and of the quick recap
+          // (asked 2026-12-17). A test build (?qa=1) keeps it, to jump ahead.
           CQ.next.showNext(CQ.qa && id !== "finale");
           CQ.nav.show(true); // the screens list and replay, top left
           CQ.nav.setCurrent(id);

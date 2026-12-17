@@ -1586,6 +1586,8 @@
   // screens", on the screens where things are dragged and dropped, not in the opening levels: the label
   // and sort activities, the checks of Levels 5–9, practice), and nothing after a right one (reviews of
   // 2026-11-07: a right label or card gets no words), except praise with confetti for the last of a set.
+  // One exception since 2026-12-17: practice's wrong x is followed by "Oops! Let's do it together.",
+  // shown and voiced, before its steps (asked: "this sound come text and voice both"; activityPractice).
   // With Reduced motion nothing moves: the colours, the red light and the tick only.
   //   opts.silent: no sound (the caller plays its own); opts.pulse: false where the control pops by itself
   CQ.answer = {

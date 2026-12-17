@@ -361,8 +361,10 @@ window.CONTENT = {
    * equation big in the middle. Each equation: "Find the value of x.", and the child chooses x from a
    * list (choices) and taps Check.
    * Right: the next equation (no check of it, no words: "once correct move to the next ques").
-   * Wrong: the screen shakes and red light glows in from its corners, with no words (asked 2026-11-19;
-   * it was "Not quite! Let's solve it together."), and the equation is solved on the board step by step,
+   * Wrong: the screen shakes and red light glows in from its corners, and the question bar says
+   * "Oops! Let's do it together." (lines.wrong, shown and voiced: asked 2026-12-17, "when user do wrong,
+   * then this sound come text and voice both"; from 2026-11-19 there were no words, and before that it
+   * was "Not quite! Let's solve it together."), then the equation is solved on the board step by step,
    * every step staying in view under the one before (no two-choice questions, no notes written under
    * the working: "Directly state the step: Subtract 5 from both sides"). For each step the question bar
    * says it (say), its working row is written in under the rows before (work), and the child chooses
@@ -377,6 +379,7 @@ window.CONTENT = {
     lines: {
       start: "Your turn! Solve an equation.", // before the first equation
       find: "Find the value of x.", // each equation (asked 2026-11-19; it was "Find x." for a day)
+      wrong: "Oops! Let's do it together.", // a wrong x, before the steps (asked 2026-12-17)
     },
     words: {
       choose: "Choose", // the list, before a number is chosen

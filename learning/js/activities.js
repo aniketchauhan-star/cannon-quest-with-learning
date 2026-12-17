@@ -2137,8 +2137,9 @@
   // drop… and place a hand nudge also"). Right: no check and no words ("Not required, once correct move
   // to the next ques"); Next comes in, and the next equation on its tap (asked 2026-11-19: "next button
   // add krdo x is value aane pr"; no Next while solving). Wrong: the screen shakes and red light glows in
-  // from its corners, with no words (asked 2026-11-19; it was "Not quite! Let's solve it together."),
-  // and the equation is solved on the board step by step: each step is said in the question
+  // from its corners, and the question bar says "Oops! Let's do it together.", shown and voiced (asked
+  // 2026-12-17; from 2026-11-19 it had no words, and before that "Not quite! Let's solve it together."),
+  // then the equation is solved on the board step by step: each step is said in the question
   // bar ("Subtract 5 from both sides."; no "What undoes adding 5?" screen, no note written under the
   // working), its working row is written in as it is said, then its answer row with the tiles, and every
   // row stays in view, one under another, every = under the equation's ("Do not remove the previous step
@@ -2452,12 +2453,14 @@
         await CQ.run.wait(1400);
         return;
       }
-      // wrong: the screen shakes and red light glows in from its corners, the number red in its box, and
-      // nothing is said or written (asked 2026-11-19: "glat krne pr yh text ki need ni… bs shake krdo";
-      // it was "Not quite! Let's solve it together."); then, as the light fades, the answer row and its
-      // tiles go, the equation stays, and the steps are written under it
+      // wrong: the screen shakes and red light glows in from its corners, the number red in its box; as
+      // the shake ends the question bar says "Oops! Let's do it together.", shown and voiced (asked
+      // 2026-12-17: "when user do wrong… this sound come text and voice both"; from 2026-11-19 nothing was
+      // said here: "glat krne pr yh text ki need ni… bs shake krdo"). Only this first wrong x has it: a
+      // wrong step's answer below stays with the shake alone. Then the answer row and its tiles go, the
+      // equation stays, and the steps are written under it, the first step's line taking the bar.
       await CQ.run.when(ctl.wrong(false));
-      await CQ.run.wait(450);
+      await CQ.say("", { text: L.wrong, advance: "auto", pause: 200 });
       ctl.done();
       await drop([ctl.row, tray]);
       for (let k = 0; k < p.steps.length; k++) await solveStep(p.steps[k], sz.steps[k], k === p.steps.length - 1 && sz.solved);

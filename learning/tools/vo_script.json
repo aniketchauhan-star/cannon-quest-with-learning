@@ -170,6 +170,7 @@
   {"id":"vo379","line":"So, x = 31 is not a solution.","spoken":"So, x equals thirty-one is not a solution."},
   {"id":"vo380","line":"Your turn! Solve an equation.","spoken":"Your turn! Solve an equation."},
   {"id":"vo381","line":"Find the value of x.","spoken":"Find the value of x."},
+  {"id":"vo410","line":"Oops! Let's do it together.","spoken":"Oops! Let's do it together."},
   {"id":"vo382","line":"Not quite! Let's solve it together.","spoken":"Not quite! Let's solve it together."},
   {"id":"vo383","line":"Not quite!","spoken":"Not quite!","from":"vo184"},
   {"id":"vo384","line":"Subtract 6 from both sides.","spoken":"Subtract six from both sides.","from":"vo186"},

@@ -42,8 +42,8 @@ learn to check a value and then solve for x. A full play-through takes about 25�
   equation in one variable): a label activity, a sort activity and a quick recap
 - **Practice round** of six equations answered by dragging number tiles. A wrong answer is
   worked through step by step on the board
-- **Teacher-friendly.** A screens list and a replay button sit at the top left, chapter links
-  like `index.html#L5` jump straight in, and Esc pauses the game
+- **Teacher-friendly.** Chapter links like `index.html#L5` jump straight in, and Esc pauses the
+  game. There are no buttons in the corners and no Skip
 - **Runs anywhere.** Works offline from `index.html`, keeps a 16:9 stage on any screen, installs
   full screen on tablets, and supports reduced motion and a light mode for slow devices
 
@@ -113,7 +113,7 @@ crown-quest/
 │   ├── flow.js           # the story: intro, levels 1–9, practice, finale
 │   ├── engine.js         # stage scaling, tweens, camera, dragging, pause, save
 │   ├── world.js          # jungle layers, Zippy, Grumble, the balance, gold bars
-│   ├── ui.js             # captions, hints, menu, screens list, the check panel
+│   ├── ui.js             # captions, hints, menu, the check panel
 │   ├── activities.js     # formula screen, label and sort activities, recap, practice
 │   ├── tiles.js          # draggable number tiles for practice answers
 │   ├── audio.js / voice.js / vo_lines.js   # sound, voice playback and word timings

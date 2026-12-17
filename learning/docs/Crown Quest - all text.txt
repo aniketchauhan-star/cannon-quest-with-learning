@@ -495,27 +495,6 @@ Button: Play again   [Plays the quest again from the start]
 Grumble (comic word): Zzz…   [Child taps Grumble]
 Grumble (speech bubble): Mmm… five more minutes…   [Child taps Grumble]
 
-======== TOP-LEFT LIST OF SCREENS (☰) ========
-Screen reader only: All the screens   [Name of the list]
-On screen: ★  Intro: meet Zippy and Grumble   [A screen in the list]
-On screen: 1  Level 1: which bar?   [A screen in the list]
-On screen: 2  Level 2: another crown   [A screen in the list]
-On screen: 3  Level 3: one more crown   [A screen in the list]
-On screen: 4  Level 4: the mystery crown, x + 2 = 7   [A screen in the list]
-On screen: 4  Level 4: label the parts   [A screen in the list]
-On screen: 4  Level 4: sort, and a quick recap   [A screen in the list]
-On screen: 4  Level 4: find the solution   [A screen in the list]
-On screen: 5  Level 5: check it, step by step   [A screen in the list]
-On screen: 6  Level 6: your turn   [A screen in the list]
-On screen: 7  Level 7: your turn again   [A screen in the list]
-On screen: 8  Level 8: the smart way   [A screen in the list]
-On screen: 9  Level 9: two crowns   [A screen in the list]
-On screen: P  Practice: six equations   [A screen in the list]
-On screen: ♛  Finale: quest complete   [A screen in the list]
-
-======== CORNER BUTTON ========
-Screen reader only: Play this screen again   [The ↻ button]
-
 ======== PAUSE MENU ========
 On screen: Paused
 On screen: Resume
@@ -523,16 +502,7 @@ On screen: Music
 On screen: Sound effects
 On screen: Voice
 On screen: Reduced motion
-On screen: Chapters
 On screen: Close
-On screen: Intro — Meet Zippy & Grumble   [A chapter]
-On screen: The Swap — Levels 1–3   [A chapter]
-On screen: The Mystery Crown — Level 4   [A chapter]
-On screen: Check It — Levels 5–7   [A chapter]
-On screen: The Smart Way — Level 8   [A chapter]
-On screen: Two Crowns — Level 9   [A chapter]
-On screen: Practice — Six equations   [A chapter]
-On screen: Finale — Quest complete   [A chapter]
 
 ======== WORD TREASURE (GLOSSARY) ========
 On screen: Word Treasure   [Heading]
@@ -549,7 +519,6 @@ On screen: Solution: A value that makes an equation true. Example: x = 5   [A wo
 ======== OTHER BUTTONS AND WORDS ========
 On screen: Next
 On screen: Back
-On screen: Skip
 On screen: Level
 On screen: Practice
 On screen: Tried

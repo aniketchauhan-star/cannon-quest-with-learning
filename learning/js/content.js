@@ -206,7 +206,6 @@ window.CONTENT = {
     back: "Back",
     next: "Next",
     tried: "Tried",
-    skip: "Skip",
     level: "Level",
     practice: "Practice",
     wordTreasure: "Word Treasure",
@@ -218,9 +217,6 @@ window.CONTENT = {
     sfx: "Sound effects",
     voice: "Voice",
     reducedMotion: "Reduced motion",
-    chapters: "Chapters",
-    screens: "All the screens", // the list in the top left corner (read by screen readers)
-    replay: "Play this screen again",
     unit: "1 unit",
     // the two sides, as they are written in the working (the check, Level 4's try, practice)
     lhs: "LHS",
@@ -253,38 +249,6 @@ window.CONTENT = {
     rhs: "Right-hand side (RHS)",
     linear: "Linear equation in one variable",
   },
-
-  // Every screen of the quest, in order: the list in the top left corner jumps to any of them (and
-  // shows which one is on). id = where it starts; n = the badge in front of its name.
-  screens: [
-    { id: "intro", n: "★", title: "Intro: meet Zippy and Grumble" },
-    { id: "L1", n: "1", title: "Level 1: which bar?" },
-    { id: "L2", n: "2", title: "Level 2: another crown" },
-    { id: "L3", n: "3", title: "Level 3: one more crown" },
-    { id: "L4a", n: "4a", title: "Level 4a: the mystery crown, x + 2 = 7" },
-    { id: "L4c", n: "4b", title: "Level 4b: label the parts" },
-    { id: "L4e", n: "4c", title: "Level 4c: sort, and a quick recap" },
-    { id: "L4g", n: "4d", title: "Level 4d: find the solution" },
-    { id: "L5", n: "5", title: "Level 5: check it, step by step" },
-    { id: "L6", n: "6", title: "Level 6: your turn" },
-    { id: "L7", n: "7", title: "Level 7: your turn again" },
-    { id: "L8", n: "8", title: "Level 8: the smart way" },
-    { id: "L9", n: "9", title: "Level 9: two crowns" },
-    { id: "P", n: "P", title: "Practice: six equations" },
-    { id: "finale", n: "♛", title: "Finale: quest complete" },
-  ],
-
-  // Chapter select (menu). id = where the chapter starts.
-  chapters: [
-    { id: "intro", title: "Intro", sub: "Meet Zippy & Grumble" },
-    { id: "L1", title: "The Swap", sub: "Levels 1–3" },
-    { id: "L4a", title: "The Mystery Crown", sub: "Level 4" },
-    { id: "L5", title: "Check It", sub: "Levels 5–7" },
-    { id: "L8", title: "The Smart Way", sub: "Level 8" },
-    { id: "L9", title: "Two Crowns", sub: "Level 9" },
-    { id: "P", title: "Practice", sub: "Six equations" },
-    { id: "finale", title: "Finale", sub: "Quest complete" },
-  ],
 
   /*
    * Levels. crown = the crown's hidden mass. left = coins beside the crown. right = coins on the

@@ -66,8 +66,6 @@
           // need next button only 6 questions"), and the end of the sort activity and of the quick recap
           // (asked 2026-12-17). A test build (?qa=1) keeps it, to jump ahead.
           CQ.next.showNext(CQ.qa && id !== "finale");
-          CQ.nav.show(true); // the screens list and replay, top left
-          CQ.nav.setCurrent(id);
           CQ.store.set("progress", { cp: id });
           resetScene(id, { animate: change, keepSpot: change, carry });
           if (i === start && SNORE_AT.includes(id)) CQ.grumble.snore(1); // a level begins: he snores once
@@ -81,15 +79,11 @@
         if (!(e instanceof CQ.CancelError)) console.error(e);
       }
     },
-    // Start a chapter from its beginning (menu, chapter links, Play again). goto() on its own
+    // Start a chapter from its beginning (chapter links, Play again). goto() on its own
     // carries on where the child left off (the practice equations remember which one was next).
     chapter(cp, opts) {
       CQ.store.set("practiceAt", 0);
       return this.goto(cp, opts);
-    },
-    skipIntro() {
-      CQ.audio.stopSpeech();
-      this.goto("L1");
     },
     // The Next button when no line is on: the start of the next part of the quest. While Zippy is
     // arriving in a level, it starts that level at once instead (skipping only his entrance).
@@ -218,7 +212,7 @@
     z.pose("swing");
     CQ.audio.play("zippy.whee");
     setTimeout(() => CQ.audio.play("slide.up"), 300);
-    await dodging(R.when(z.swingAway()));
+    await R.when(z.swingAway());
     // no fade to dark (asked 2026-11-09: "no need to come screen of transition"): the light closes in on
     // the tree and sleeping Grumble, the rest of the scene dims and blurs, and the next level is set up
     // there, unseen, while Zippy peeks out (arrive)
@@ -267,16 +261,7 @@
     z.pose(opts.pose || "swing");
     CQ.audio.play(opts.sound || "zippy.whee");
     if (opts.giggle) setTimeout(() => CQ.audio.play("zippy.giggle"), 700);
-    await dodging(R.when(z.swingBack()));
-  }
-  // while Zippy swings past the top left corner, its buttons fade back (CQ.nav.dodge)
-  async function dodging(p) {
-    CQ.nav.dodge(true);
-    try {
-      return await p;
-    } finally {
-      CQ.nav.dodge(false);
-    }
+    await R.when(z.swingBack());
   }
   function glowCrown(on) {
     CQ.balance.glowItems("left", (it) => it.type === "crown", on);
@@ -626,7 +611,7 @@
           // ...and he swings away to the left!
           z.pose("hide");
           CQ.audio.play("slide.up");
-          await dodging(z.swingAway());
+          await z.swingAway();
         },
       })
     );
@@ -643,7 +628,6 @@
     const z = CQ.zippy;
     const g = CQ.grumble;
     const b = CQ.balance;
-    CQ.ui.skip.classList.remove("hidden");
     z.setVisible(false);
     CQ.world.dark.style.opacity = 0.92;
     CQ.screen.shade("dark", 2);
@@ -736,7 +720,6 @@
     look(null);
     coin.el.classList.remove("demo-pop");
     removeLabel(unit);
-    CQ.ui.skip.classList.add("hidden");
   }
   function miniTipScene() {
     // the mini balance is added after; when it tips, the alarm word shows and an arrow points at Grumble

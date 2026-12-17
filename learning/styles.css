@@ -1302,24 +1302,6 @@ html[data-shade] .stage-edge::after {
   width: 106px;
   height: 106px;
 }
-.pill {
-  position: absolute;
-  pointer-events: auto;
-  cursor: pointer;
-  padding: 12px 28px 8px;
-  font: 800 34px/1 var(--font);
-  color: var(--cream);
-  background: rgba(10, 40, 48, 0.75);
-  border: 4px solid rgba(255, 244, 214, 0.7);
-  border-radius: 999px;
-}
-/* the intro's Skip: top right, in line with the buttons at the top left (their middle at 34 + 92 / 2 =
-   80 px), where the Next button stood until 2026-11-19 (the question bar keeps clear of that place); it
-   was at the bottom right, the corner Next is in now */
-.pill.skip {
-  right: 36px;
-  top: 49px;
-}
 .btn-wood {
   display: inline-flex;
   align-items: center;
@@ -1345,7 +1327,7 @@ html[data-shade] .stage-edge::after {
   transform: translateY(5px);
 }
 .next-btn {
-  /* bottom right, in the corner, as far from the edges as the buttons at the top left (asked 2026-11-19:
+  /* bottom right, in the corner, as far from the edges as the buttons at the top left were (asked 2026-11-19:
      "The next button add inner down right corner"; it stood at the top right, beside the question bar,
      until then). CQ.next in js/ui.js. */
   position: absolute;
@@ -1360,72 +1342,6 @@ html[data-shade] .stage-edge::after {
   height: 44px;
   color: #ffe27a;
   margin-top: -6px;
-}
-/* top left: the list of every screen, and Play this screen again (CQ.nav in js/ui.js) */
-.nav {
-  position: absolute;
-  left: 36px;
-  top: 34px;
-  display: flex;
-  gap: 14px;
-  z-index: 21;
-}
-.nav-btn {
-  min-width: 140px;
-}
-/* Zippy swinging past the corner: the buttons fade back (js/ui.js, CQ.nav.dodge) */
-.nav {
-  transition: opacity 0.25s ease;
-}
-.nav.dodge {
-  opacity: 0.18;
-}
-.panel.nav-list {
-  /* under the caption bar (it ends at 163 px); all 15 screens fit (826 px tall), with no scrolling */
-  position: absolute;
-  left: 28px;
-  top: 178px;
-  width: 660px;
-  min-width: 0;
-  padding: 6px 4px;
-  pointer-events: auto;
-  z-index: 75; /* over the game and its fades */
-}
-.nav-item {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  width: 100%;
-  margin: 0;
-  padding: 4px 14px 2px;
-  border: none;
-  border-radius: 14px;
-  background: none;
-  font: 700 30px/1.15 var(--font);
-  color: var(--ink);
-  text-align: left;
-  cursor: pointer;
-  pointer-events: auto;
-}
-.nav-item:hover {
-  background: rgba(255, 216, 77, 0.35);
-}
-.nav-item.now {
-  background: #ffd84d; /* the screen on now */
-}
-.ni-n {
-  flex: 0 0 44px;
-  height: 44px;
-  display: grid;
-  place-items: center;
-  padding-top: 4px;
-  border-radius: 50%;
-  background: var(--ink);
-  color: #fffaf0;
-  font: 800 26px/1 var(--font);
-}
-.nav-item.now .ni-n {
-  background: #8a5a00;
 }
 /* a first-try win: bigger stars flying out, and coins bursting up (js/engine.js, CQ.fx) */
 .sparkle.fx-star {
@@ -1893,12 +1809,6 @@ html.reduced-motion .hand-ring.b {
   width: 86px;
   filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.25));
 }
-.sub-title {
-  margin: 26px 0 14px;
-  font: 800 40px/1 var(--font);
-  color: var(--ink);
-  text-align: center;
-}
 .close-btn {
   background-image: url(assets/elements/btnClose.webp);
   right: -34px;
@@ -2014,47 +1924,6 @@ html.reduced-motion .hand-ring.b {
 }
 .toggle.on .t-knob {
   left: 48px;
-}
-.chapter-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 14px;
-}
-.chapter {
-  display: grid;
-  grid-template-columns: 60px 1fr;
-  grid-template-rows: auto auto;
-  align-items: center;
-  column-gap: 14px;
-  padding: 14px 18px 10px;
-  text-align: left;
-  border: 4px solid var(--parch-b);
-  border-radius: 20px;
-  background: #fff;
-  cursor: pointer;
-}
-.chapter:active {
-  transform: translateY(3px);
-}
-.ch-n {
-  grid-row: 1 / 3;
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background: var(--wood);
-  color: var(--cream);
-  display: grid;
-  place-items: center;
-  font: 800 34px/1 var(--font);
-  border: 4px solid var(--wood-rim);
-}
-.ch-t {
-  font: 800 32px/1.05 var(--font);
-  color: var(--ink);
-}
-.ch-s {
-  font: 600 24px/1.1 var(--font);
-  color: #5e6b70;
 }
 
 /* ---------------------------------------------------------------- check panel + equation board */
@@ -5074,14 +4943,14 @@ html.reduced-motion .thought.tip .ms-alarm {
 
 /* While a line is being said the game takes no tap or drag yet (CQ.turn, js/engine.js: the child's turn
    comes when the voice has ended): nothing in it shows a grab or pointer cursor meanwhile, except what is
-   always there (the screens list and replay, Skip, the question bar, Back). */
+   always there (the question bar, Back). */
 .vo-on #world,
 .vo-on #world *,
 .vo-on #overlay *,
 .vo-on #ui * {
   cursor: default !important;
 }
-.vo-on #ui :is(.nav, .nav-list, .skip, .caption, .back-btn),
-.vo-on #ui :is(.nav, .nav-list, .skip, .caption, .back-btn) * {
+.vo-on #ui :is(.caption, .back-btn),
+.vo-on #ui :is(.caption, .back-btn) * {
   cursor: pointer !important;
 }

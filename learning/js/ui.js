@@ -13,7 +13,6 @@
   const ICON = {
     restart:
       '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M38 24a14 14 0 1 1-4.1-9.9" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><path d="M29 6l9 8-11 5z" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>',
-    menu: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 13h28M10 24h28M10 35h28" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg>',
     next: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15 8l26 16-26 16z" fill="currentColor" stroke="#6B3E00" stroke-width="3.5" stroke-linejoin="round"/></svg>',
     back: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M33 8L7 24l26 16z" fill="currentColor" stroke="#6B3E00" stroke-width="3.5" stroke-linejoin="round"/></svg>',
   };
@@ -165,7 +164,6 @@
       this.modal = modal;
       CQ.caption.build(uiLayer);
       CQ.next.build(uiLayer);
-      CQ.nav.build(uiLayer);
       CQ.bubble.build(uiLayer);
       CQ.spot.build(overlay);
       CQ.focus.build();
@@ -175,7 +173,10 @@
       CQ.treasure.build(modal);
       CQ.menu.build(modal);
       CQ.veil.build(CQ.stage.el);
-      this.skip = button("pill skip hidden", `${C().ui.skip} ⏭`, C().ui.skip, uiLayer, () => CQ.flow && CQ.flow.skipIntro());
+      // No buttons in the corners: the list of every screen and Play this screen again (top left) and the
+      // intro's Skip (top right) were taken out, with the pause menu's chapter list (asked 2026-12-17:
+      // "remove this skip button no need skip and remove these buttons… from all game whole game… remove
+      // dev tools"), as Cannon Quest's were on 2026-11-26.
     },
     // Remove every transient piece of UI (used when a level or chapter starts).
     // opts.keepSpot: the spotlight stays on (a new level set up while Zippy peeks: js/flow.js, outro);
@@ -184,8 +185,6 @@
       const keepSpot = !!(opts && opts.keepSpot);
       CQ.caption.hide(true);
       CQ.next.clear();
-      CQ.nav.dodging = 0;
-      CQ.nav.el.classList.remove("dodge");
       CQ.bubble.hide(true);
       if (!keepSpot) CQ.spot.off(true);
       CQ.focus.off(true);
@@ -197,7 +196,6 @@
       // and anything a step left behind when a chapter jump cut it short (Level 4's x + 2 = 7 strip)
       this.layer.querySelectorAll(".comic, .nameburst, .thought, .flyer, .eq-strip, .answer-tick").forEach((e) => e.remove());
       this.overlay.querySelectorAll(".thought, .flyer").forEach((e) => e.remove());
-      this.skip.classList.add("hidden");
     },
   };
 
@@ -394,17 +392,17 @@
   // game"; until then a line too long for one row was cut into two rows, one under the other): a line
   // too long for the bar at its own size is shown a little smaller, just small enough to fit (layout).
   const LEAD = 0.08; // s: a word counts as said this much before its sound begins (what it names has a moment to come in)
-  // The room the bar stands in the middle of (stage px, styles.css): from the right of the two buttons at
-  // the top left (.nav: 36 + 140 + 14 + 140) to where Next's left end was while it stood at the top right
-  // (1920 − 36 − 190). Next is in the bottom-right corner since 2026-11-19; the bar keeps the place it had
-  // beside it (reviewed that day), so it doesn't move. (The same room on every screen: the bar never moves
-  // between screens.)
+  // The room the bar stands in the middle of (stage px, styles.css): from the right of the two buttons that
+  // stood at the top left (36 + 140 + 14 + 140) to where Next's left end was while it stood at the top right
+  // (1920 − 36 − 190). Next is in the bottom-right corner since 2026-11-19, and the buttons at the top left
+  // were taken out on 2026-12-17; the bar keeps the place it had beside them (reviewed), so it doesn't move.
+  // (The same room on every screen: the bar never moves between screens.)
   const CAP_ROOM = { from: 330, to: 1694 };
   // How far the bar may reach (stage px), so that as long a line as can be keeps the bar's own size. In
   // the jungle: from 470, clear of Zippy's vine and the curl of his tail at the top left (x ≈ 396–450,
   // y 0–180), to 1660, 34 px short of where Next stood (styles.css). On a dark screen, where Zippy isn't
   // (the formula screen, the check, Levels 8–9's working, an activity: CAP_DARK_BY, CQ.soft's owners), from
-  // 364, as clear of the buttons at the top left as of that place (asked 2026-11-19 of "A value that makes
+  // 364, as clear of where the buttons at the top left stood as of that place (asked 2026-11-19 of "A value that makes
   // an equation true is its solution. / So, x = 5!": "text panel ko thda lamba krdo..neeche So, x=5. ajeeb
   // lgra").
   const CAP_SCENE = { from: 470, to: 1660 };
@@ -482,7 +480,7 @@
     // --cap-base) where it fits; a line too long for that a little smaller (--cap-size), just small enough
     // to fit, the bar keeping its height with the line in its middle. Then the bar as wide as its line
     // (asked 2026-11-19, of "Meet Zippy!" in the long bar: "resize the box according to the sentence.
-    // Width of the box"), in the middle of the room between the buttons at the top left and Next (asked
+    // Width of the box"), in the middle of its room (CAP_ROOM: where the buttons at the top left and Next stood) (asked
     // 2026-11-19: "This question template need to be come in between not in side"; it stood at the left of
     // that room), a long line keeping to its room. The words in it stay at its left, typed left to right.
     // Its size and width change with the line, as the new line comes in (set's fade): never animated.
@@ -1504,101 +1502,6 @@
     },
   };
 
-  // ------------------------------------------------------------------ the screens list + replay (top left)
-  // Two wooden buttons in the top left corner, from the first screen on (asked 2026-11-06): the list of
-  // every screen of the quest (tap one to go straight there; the one on now is marked), and Play this
-  // screen again (it starts the screen on now from its beginning). While the list is open the game
-  // waits; a tap outside it, or Escape, closes it.
-  CQ.nav = {
-    build(ui) {
-      this.el = CQ.el("div", "nav hidden", ui);
-      this.listBtn = button("btn-wood nav-btn", ICON.menu, C().ui.screens, this.el, () => this.toggle());
-      this.replayBtn = button("btn-wood nav-btn", ICON.restart, C().ui.replay, this.el, () => this.replay());
-      this.listBtn.setAttribute("aria-haspopup", "true");
-      this.listBtn.setAttribute("aria-expanded", "false");
-      this.list = CQ.el("div", "panel nav-list hidden", ui);
-      this.list.setAttribute("role", "menu");
-      this.items = C().screens.map((s) => {
-        const b = button("nav-item", `<span class="ni-n">${s.n}</span><span class="ni-t">${CQ.rich(s.title)}</span>`, s.title, this.list, () => this.go(s.id));
-        b.setAttribute("role", "menuitem");
-        b.dataset.cp = s.id;
-        return b;
-      });
-      this.isOpen = false;
-      // a tap anywhere else closes the list
-      document.addEventListener(
-        "pointerdown",
-        (e) => {
-          if (this.isOpen && !e.target.closest(".nav-list, .nav")) this.close();
-        },
-        true
-      );
-      window.addEventListener(
-        "keydown",
-        (e) => {
-          if (e.key === "Escape" && this.isOpen) {
-            e.stopImmediatePropagation(); // (not the pause menu as well)
-            this.close();
-          }
-        },
-        true
-      );
-    },
-    show(on) {
-      this.el.classList.toggle("hidden", !on);
-      if (!on) this.close();
-    },
-    // the two buttons fade back while Zippy swings past their corner, and come back after (design review,
-    // 2026-11-23: "Zippy overlaps the HUD. In Level 2 the monkey covers the Menu and Restart buttons.
-    // Keep a safe zone around the HUD"); they can still be tapped
-    dodge(on) {
-      this.dodging = Math.max(0, (this.dodging || 0) + (on ? 1 : -1));
-      this.el.classList.toggle("dodge", this.dodging > 0);
-    },
-    // the screen on now is marked in the list
-    setCurrent(cp) {
-      this.current = cp;
-      this.items.forEach((b) => b.classList.toggle("now", b.dataset.cp === cp));
-    },
-    toggle() {
-      if (this.isOpen) this.close();
-      else this.open();
-    },
-    open() {
-      if (this.isOpen) return;
-      this.isOpen = true;
-      // just under the question bar (it grows for a long line), and never higher than styles.css has it
-      const cap = CQ.caption.el;
-      this.list.style.top = cap.classList.contains("hidden") ? "" : Math.max(178, cap.offsetTop + cap.offsetHeight + 15) + "px";
-      this.list.classList.remove("hidden");
-      this.listBtn.setAttribute("aria-expanded", "true");
-      CQ.pauser.hold();
-      CQ.audio.play("ui.tap");
-      CQ.anim(this.list, [{ opacity: 0, transform: "translateY(-12px)" }, { opacity: 1, transform: "translateY(0)" }], { duration: 220, easing: CQ.EASE.out, keep: false });
-      const now = this.items.find((b) => b.classList.contains("now"));
-      if (now) now.focus({ preventScroll: true });
-    },
-    close() {
-      if (!this.isOpen) return;
-      this.isOpen = false;
-      this.list.classList.add("hidden");
-      this.listBtn.setAttribute("aria-expanded", "false");
-      CQ.pauser.release();
-    },
-    go(cp) {
-      this.close();
-      CQ.audio.play("ui.tap");
-      if (CQ.flow) CQ.flow.chapter(cp);
-    },
-    replay() {
-      this.close();
-      if (!CQ.flow || !CQ.flow.current) return;
-      CQ.audio.play("ui.tap");
-      CQ.anim(this.replayBtn.querySelector("svg"), [{ transform: "rotate(0)" }, { transform: "rotate(360deg)" }], { duration: 500, easing: CQ.EASE.out, keep: false });
-      CQ.flow.chapter(CQ.flow.current);
-    },
-  };
-
   // ------------------------------------------------------------------ menu + settings
   CQ.settings = {
     data: { music: true, sfx: true, voice: true, reducedMotion: null },
@@ -1646,14 +1549,7 @@
         t.setAttribute("role", "switch");
         this.toggles[k] = t;
       });
-      CQ.el("h3", "sub-title", panel, c.chapters);
-      const grid = CQ.el("div", "chapter-grid", panel);
-      C().chapters.forEach((ch, i) => {
-        button("chapter", `<span class="ch-n">${i + 1}</span><span class="ch-t">${ch.title}</span><span class="ch-s">${ch.sub}</span>`, ch.title, grid, () => {
-          this.close();
-          CQ.flow.chapter(ch.id);
-        });
-      });
+      // (no chapter list under the switches: taken out with the corner buttons, 2026-12-17: CQ.ui.build)
       button("wbtn close-btn", "", C().ui.close, panel, () => this.close());
       this.isOpen = false;
       window.addEventListener("keydown", (e) => {

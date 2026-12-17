@@ -1,12 +1,3 @@
-TO MAKE: 1 LINE IN THE STUDIO (2026-12-17)
-==========================================
-vo410  Oops! Let's do it together.   (practice, after a wrong x)
-Studio: Ai Wala Human By Aamir, Female Teacher (Standard), Hindi, .MP3, filename vo410.
-    caffeinate -i node tools/vo_studio.mjs vo410
-    python3 tools/vo_build.py tools/studio_out/studio.zip
-Until it has a clip, the device voice reads it (docs/VOICEOVER.md, vo410).
-
-
 THE NEW TEXT OF 2026-11-19: 115 LINES, RECORDED THE SAME DAY
 ============================================================
 The user recorded them as part 1.mp3, part 2.mp3 and part 3.mp3 (game folder), in this order;

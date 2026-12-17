@@ -1,27 +1,65 @@
 {
+ "tutCannon": {
+  "recording": "recordings/2.mp3",
+  "from": 3.42,
+  "to": 5.235,
+  "heard": "this is your cannon",
+  "words": [
+   0.15,
+   0.72,
+   0.9,
+   1.08
+  ],
+  "cut": "2026-12-16"
+ },
+ "tutEquation": {
+  "recording": "recordings/2.mp3",
+  "from": 1.92,
+  "to": 3.375,
+  "heard": "here's the equation",
+  "words": [
+   0.15,
+   0.45,
+   0.6
+  ],
+  "cut": "2026-12-16"
+ },
  "tutFreeX": {
-  "recording": "recordings/1.mp3",
-  "from": 1.95,
-  "to": 3.525,
+  "recording": "recordings/2.mp3",
+  "from": 14.85,
+  "to": 16.665,
   "heard": "let's free ex",
   "words": [
-   0.09,
-   0.54,
-   0.96
+   0.15,
+   0.6,
+   1.05
   ],
-  "cut": "2026-11-20"
+  "cut": "2026-12-16"
+ },
+ "tutOrbs": {
+  "recording": "recordings/2.mp3",
+  "from": 5.28,
+  "to": 7.215,
+  "heard": "these are your orbs",
+  "words": [
+   0.15,
+   0.78,
+   0.93,
+   1.14
+  ],
+  "cut": "2026-12-16"
  },
  "tutTapFire": {
-  "recording": "recordings/1.mp3",
-  "from": 10.545,
-  "to": 11.94,
+  "recording": "recordings/2.mp3",
+  "from": 13.02,
+  "to": 14.85,
   "heard": "now tap fire",
   "words": [
-   0.07,
-   0.4,
-   0.73
+   0.15,
+   0.6,
+   0.99
   ],
-  "cut": "2026-11-20"
+  "cut": "2026-12-16"
  },
  "voBridge1": {
   "recording": "recordings/3.mp3",
@@ -56,126 +94,212 @@
   ],
   "cut": "2026-12-16"
  },
+ "voEndAll": {
+  "recording": "recordings/2.mp3",
+  "from": 38.43,
+  "to": 41.835,
+  "heard": "amazing you freed ex every time",
+  "words": [
+   0.15,
+   1.2,
+   1.47,
+   1.89,
+   2.31,
+   2.76
+  ],
+  "cut": "2026-12-16"
+ },
+ "voEndMost": {
+  "recording": "recordings/2.mp3",
+  "from": 41.835,
+  "to": 45.345,
+  "heard": "great job you freed ex in most rounds",
+  "words": [
+   0.13,
+   0.55,
+   1.21,
+   1.52,
+   1.88,
+   2.23,
+   2.41,
+   2.84
+  ],
+  "cut": "2026-12-16"
+ },
  "voEndSome": {
-  "recording": "recordings/1.mp3",
-  "from": 38.64,
-  "to": 40.908,
+  "recording": "recordings/2.mp3",
+  "from": 45.36,
+  "to": 48.39,
   "heard": "good try play again to free them all",
   "words": [
-   0.06,
-   0.33,
-   0.84,
+   0.15,
+   0.36,
    1.11,
-   1.44,
-   1.53,
-   1.74,
-   1.92
+   1.38,
+   1.83,
+   1.98,
+   2.34,
+   2.52
   ],
-  "cut": "2026-11-20"
+  "cut": "2026-12-16"
  },
  "voFreed1": {
-  "recording": "recordings/1.mp3",
-  "from": 20.235,
-  "to": 22.485,
+  "recording": "recordings/2.mp3",
+  "from": 25.38,
+  "to": 27.735,
   "heard": "boom ex is free",
   "words": [
-   0.07,
-   0.77,
-   1.25,
-   1.55
+   0.15,
+   0.99,
+   1.35,
+   1.65
   ],
-  "cut": "2026-11-20"
+  "cut": "2026-12-16"
  },
  "voFreed2": {
-  "recording": "recordings/1.mp3",
-  "from": 23.355,
-  "to": 24.345,
+  "recording": "recordings/2.mp3",
+  "from": 27.735,
+  "to": 28.98,
   "heard": "you did it",
   "words": [
-   0.05,
-   0.38,
-   0.74
+   0.11,
+   0.41,
+   0.82
   ],
-  "cut": "2026-11-27"
+  "cut": "2026-12-16"
+ },
+ "voFreed3": {
+  "recording": "recordings/2.mp3",
+  "from": 28.98,
+  "to": 30.33,
+  "heard": "brilliant shot",
+  "words": [
+   0.12,
+   0.75
+  ],
+  "cut": "2026-12-16"
  },
  "voFreed4": {
-  "recording": "recordings/1.mp3",
-  "from": 26.415,
-  "to": 27.675,
+  "recording": "recordings/2.mp3",
+  "from": 30.33,
+  "to": 31.74,
   "heard": "awesome shot",
   "words": [
-   0.05,
-   0.62
+   0.12,
+   0.72
   ],
-  "cut": "2026-11-20"
+  "cut": "2026-12-16"
  },
  "voLast": {
-  "recording": "recordings/1.mp3",
-  "from": 18.27,
-  "to": 20.235,
+  "recording": "recordings/2.mp3",
+  "from": 23.04,
+  "to": 25.35,
   "heard": "last one make it count",
   "words": [
-   0.09,
-   0.54,
-   0.96,
-   1.32,
-   1.44
+   0.15,
+   0.57,
+   1.11,
+   1.5,
+   1.6
   ],
-  "cut": "2026-11-20"
+  "cut": "2026-12-16"
  },
  "voNext1": {
-  "recording": "recordings/1.mp3",
-  "from": 11.94,
-  "to": 13.47,
+  "recording": "recordings/2.mp3",
+  "from": 16.71,
+  "to": 18.24,
   "heard": "here comes the next one",
   "words": [
-   0.12,
-   0.39,
-   0.69,
-   0.81,
-   1.08
+   0.15,
+   0.36,
+   0.63,
+   0.75,
+   1.02
   ],
-  "cut": "2026-11-20"
+  "cut": "2026-12-16"
+ },
+ "voNext2": {
+  "recording": "recordings/2.mp3",
+  "from": 18.27,
+  "to": 20.985,
+  "heard": "another ex this trapped free it",
+  "words": [
+   0.15,
+   0.63,
+   0.93,
+   1.08,
+   1.92,
+   2.28
+  ],
+  "cut": "2026-12-16"
  },
  "voNext3": {
-  "recording": "recordings/1.mp3",
-  "from": 16.8,
-  "to": 18.27,
+  "recording": "recordings/2.mp3",
+  "from": 21.0,
+  "to": 23.025,
   "heard": "load up and fire",
   "words": [
-   0.12,
-   0.57,
-   0.75,
-   0.87
-  ],
-  "cut": "2026-11-27"
- },
- "voStuck2": {
-  "recording": "recordings/1.mp3",
-  "from": 31.02,
-  "to": 32.67,
-  "heard": "ex is still locked in",
-  "words": [
-   0.12,
-   0.45,
-   0.57,
-   0.81,
+   0.15,
+   0.54,
+   0.87,
    1.17
   ],
-  "cut": "2026-11-27"
+  "cut": "2026-12-16"
+ },
+ "voRetry": {
+  "recording": "recordings/2.mp3",
+  "from": 34.41,
+  "to": 36.48,
+  "heard": "not quite try again",
+  "words": [
+   0.15,
+   0.45,
+   1.14,
+   1.44
+  ],
+  "cut": "2026-12-16"
+ },
+ "voStuck1": {
+  "recording": "recordings/2.mp3",
+  "from": 31.77,
+  "to": 34.41,
+  "heard": "oh no ex is still trapped",
+  "words": [
+   0.15,
+   0.36,
+   1.11,
+   1.41,
+   1.55,
+   1.92
+  ],
+  "cut": "2026-12-16"
+ },
+ "voStuck2": {
+  "recording": "recordings/2.mp3",
+  "from": 36.51,
+  "to": 38.415,
+  "heard": "ex is still locked in",
+  "words": [
+   0.15,
+   0.48,
+   0.6,
+   1.02,
+   1.38
+  ],
+  "cut": "2026-12-16"
  },
  "voWelcome": {
-  "recording": "recordings/1.mp3",
+  "recording": "recordings/2.mp3",
   "from": 0.0,
-  "to": 1.95,
+  "to": 1.89,
   "heard": "welcome to cannon quest",
   "words": [
    0.06,
-   0.66,
-   0.87,
-   1.29
+   0.57,
+   0.78,
+   1.2
   ],
-  "cut": "2026-11-20"
+  "cut": "2026-12-16"
  },
  "_about": "Where each voice clip in assets/VO/en/ came from: written by tools/vo_split.py as it cuts a person's recording. 'words': when each word of the caption starts, in s from the clip's start. build.sh lists only the clips that are here."
 }

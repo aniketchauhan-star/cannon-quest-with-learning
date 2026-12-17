@@ -19,7 +19,9 @@
 //    under the frame and the frame fades out onto it, empty (close); the question board then says the two lines
 //    that lead into the cannon game (learnFirst: voBridge1, voBridge2) and the cannon game starts as ever.
 //  - Once a visit, like the tutorial: Home (the page again, in this visit) goes straight to the cannon game's own
-//    start screen. ?learn=0 leaves it out (for testing). A chapter link, index.html#L5, makes the learning's Play
+//    start screen. Replay, on the end screen (the user, 17 Dec 2026), brings it back: the page again, the learning
+//    first, as on the first visit (only the tutorial is left out: replayAll in src/40_game.js). ?learn=0 leaves it
+//    out (for testing). A chapter link, index.html#L5, makes the learning's Play
 //    start at that chapter (its screens: intro, L1–L3, L4a, L4c, L4e, L4g, L5–L9, P, finale), and ?cp= reaches it too.
 //  - Messages: { cq: 'here' | 'hello' | 'play' | 'done' } from the frame ('here' from the top of its page, as it
 //    begins to load; 'hello' once its scripts have run; 'play' as its Play is tapped; each is checked to come from

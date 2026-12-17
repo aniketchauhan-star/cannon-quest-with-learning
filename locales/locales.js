@@ -18,6 +18,7 @@ window.GAME_LOCALES = {
     "btnPlay": "Play",
     "btnFire": "Fire",
     "btnPlayAgain": "Play again",
+    "btnReplay": "Replay",
     "btnHome": "Home",
     "learnTitle": "Learn first: Zippy’s Crown Quest",
     "hintLoadOne": "Load an orb first.",

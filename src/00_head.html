@@ -470,8 +470,8 @@ body.dragging,body.dragging *{cursor:grabbing !important}
 #endTitle .f::before,#endTitle .f::after{content:attr(data-t);position:absolute;left:0;top:0;z-index:-1;pointer-events:none}
 #endTitle .f::after{color:#e8700a;transform:translateY(.05em)}
 #endTitle .f::before{color:#0e5a62;-webkit-text-stroke:.15em #0e5a62;transform:translateY(.05em);filter:drop-shadow(0 .05em 0 #08424a) drop-shadow(0 .1em .09em rgba(8,28,48,.38))}
-/* Play again + Home, under x (they only take taps once they're up). The title and the buttons are rows as wide as
-   the stage, their content centred (GSAP moves them, so no CSS translate to centre them: it would be folded in) */
+/* Play again, Replay and Home, under x (they only take taps once they're up). The title and the buttons are rows as
+   wide as the stage, their content centred (GSAP moves them, so no CSS translate to centre them: it would be folded in) */
 #endBtns{position:absolute;left:0;top:808px;width:1672px;display:flex;justify-content:center;align-items:center;gap:26px;opacity:0;pointer-events:none}
 #endBtns.on .pill{pointer-events:auto}
 .pill{display:flex;align-items:center;gap:10px;height:72px;padding:0 30px 0 22px;border-radius:99px;font-size:28px;line-height:1;color:#fff;background:linear-gradient(#ffb03b,#ff8a0d 55%,#ef6400);box-shadow:0 0 0 4px #fff,0 6px 0 4px #b84e00,0 12px 20px rgba(20,10,60,.3);transition:transform .15s ease-out,filter .15s ease-out}
@@ -487,6 +487,13 @@ body.dragging,body.dragging *{cursor:grabbing !important}
 #againBtn .rip{position:absolute;inset:-4px;border-radius:inherit;border:4px solid #fff6d2;opacity:0;pointer-events:none}
 #againBtn .gleam{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
 #againBtn .gleam i{position:absolute;top:-12%;bottom:-12%;left:-45%;width:30%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.5),rgba(255,255,255,0))}
+/* Replay (the user, 17 Dec 2026: "add a replay button in last whole game user tap then again learning section come"):
+   the whole game again, from the learning section's start screen (replayAll in src/40_game.js). Teal, the end title's
+   own outline colour, so it reads apart from Play again (orange) and Home (purple); white on its middle is 3.4:1, for
+   text this size. Its icon is "back to the start" (Play again has the round arrow). Gone when the learning section
+   can't come (Learn.missing) */
+#replayBtn{background:linear-gradient(#2cc3b5,#119c92 55%,#0a7f78);box-shadow:0 0 0 4px #fff,0 6px 0 4px #065a55,0 12px 20px rgba(20,10,60,.3)}
+#replayBtn.gone{display:none}
 /* short labels with no voice: a hint over FIRE, and a banner beside the cloud ("Watch how!"). */
 .note{position:absolute;left:0;top:0;translate:-50% 0;padding:10px 24px 9px;border-radius:99px;background:var(--glass);color:#fff;font-size:26px;line-height:1.15;white-space:nowrap;text-align:center;box-shadow:0 0 0 2.5px rgba(255,210,61,.9),0 8px 18px rgba(20,10,60,.28);opacity:0;transform:translateY(10px) scale(.94);transition:opacity .2s ease-in,transform .2s ease-in;pointer-events:none}
 .note.on{opacity:1;transform:none;transition:opacity .28s ease-out,transform .45s cubic-bezier(.34,1.45,.64,1)}
@@ -509,6 +516,9 @@ body.dragging,body.dragging *{cursor:grabbing !important}
 #learn.on{opacity:1;pointer-events:auto}
 html.learning,html.learning body{background:#04161c}
 html.learning #viewport{visibility:hidden}
+/* Replay on the end screen: the screen fades out (#viewport's opacity, GSAP) onto this same dark, and the page starts
+   again from it, the learning first (replayAll in src/40_game.js) */
+html.replaying,html.replaying body{background:#04161c}
 /* ---------- first paint: no loading screen. Until the start screen's pictures are in (usually well under a second)
    the screen is just the sky (#viewport's gradient); then the scene fades in and the start screen plays its intro ---------- */
 html:not(.fit) #stage,html:not(.fit) #stageTop{visibility:hidden} /* (until fitStage has scaled it to the screen: no unscaled first frame) */
@@ -553,6 +563,7 @@ html:not(.fit) #stage,html:not(.fit) #stageTop{visibility:hidden} /* (until fitS
       <div id="endTitle" role="heading" aria-level="1" aria-live="polite"></div>
       <div id="endBtns">
         <button id="againBtn" class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg><span data-i18n="btnPlayAgain"></span><i class="rip" aria-hidden="true"></i><i class="gleam" aria-hidden="true"><i></i></i></button>
+        <button id="replayBtn" class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5v14"/><path d="M18.5 5.5v13L9.5 12z"/></svg><span data-i18n="btnReplay"></span></button>
         <button id="homeBtn" class="pill alt"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h4.5v-5.5h3V20H18V9.5"/></svg><span data-i18n="btnHome"></span></button>
       </div>
     </div>

@@ -3433,7 +3433,9 @@ const Title = {
 //    under the frame and the frame fades out onto it, empty (close); the question board then says the two lines
 //    that lead into the cannon game (learnFirst: voBridge1, voBridge2) and the cannon game starts as ever.
 //  - Once a visit, like the tutorial: Home (the page again, in this visit) goes straight to the cannon game's own
-//    start screen. ?learn=0 leaves it out (for testing). A chapter link, index.html#L5, makes the learning's Play
+//    start screen. Replay, on the end screen (the user, 17 Dec 2026), brings it back: the page again, the learning
+//    first, as on the first visit (only the tutorial is left out: replayAll in src/40_game.js). ?learn=0 leaves it
+//    out (for testing). A chapter link, index.html#L5, makes the learning's Play
 //    start at that chapter (its screens: intro, L1–L3, L4a, L4c, L4e, L4g, L5–L9, P, finale), and ?cp= reaches it too.
 //  - Messages: { cq: 'here' | 'hello' | 'play' | 'done' } from the frame ('here' from the top of its page, as it
 //    begins to load; 'hello' once its scripts have run; 'play' as its Play is tapped; each is checked to come from
@@ -3523,7 +3525,7 @@ const G = {
   results: [],          // per equation: 'ok' (x freed at the first try), 'ok2' (on the retry), 'miss' (the game showed how)
   celebrate: false,     // x is being freed: a tap anywhere skips to the next question
   orderShown: false,    // the 1 / 2 chips of the first two-socket round have been shown (once a visit)
-  learned: false,       // the learning section has been played in this visit (src/38_learn.js: Home doesn't bring it again)
+  learned: false,       // the learning section has been played in this visit (src/38_learn.js: Home doesn't bring it again, Replay does)
 };
 // ---- the voice's lines through a session, in order: welcome → tutorial → a short intro on every other
 // round → a reaction as the cage opens (or rattles) → the end line. Variants take turns, so a line never
@@ -4148,9 +4150,10 @@ const Fireworks = {
 // last cloud has burst, so the sky is clear. One after another: x's broken cage drops into the middle of the deck
 // (EndX); "Quest complete!" drops in at the top word by word, lettered like the game's logo, with a twinkle as each
 // word lands, then floats gently; x jumps out of its cage and dances; only once x has danced a while does Play again
-// pop up under x (the user, 25 Nov 2026: "add a play again in last after x dancing, do this nicely"), Home just after
-// it, and then Play again asks for the tap with a soft ripple and a gleam now and then. The end line is still said, on
-// the caption board at the left. GSAP, transform + opacity only; under reduced motion it is all simply there ----
+// pop up under x (the user, 25 Nov 2026: "add a play again in last after x dancing, do this nicely"), Replay and Home
+// just after it (Replay: the user, 17 Dec 2026, the whole game again from the learning section: replayAll), and then
+// Play again asks for the tap with a soft ripple and a gleam now and then. The end line is still said, on the caption
+// board at the left. GSAP, transform + opacity only; under reduced motion it is all simply there ----
 const END_DANCE = 2; // dance loops x gets before Play again comes up (SPR.dance: one loop ≈ 1.5 s)
 const EndCard = {
   tl: null, float: null, loops: [],
@@ -4158,6 +4161,7 @@ const EndCard = {
   show(btnAt = 2.4) {
     const t = $('#endTitle'), b = $('#endBtns'), line = T('endTitle');
     this.hide();
+    $('#replayBtn').classList.toggle('gone', Learn.missing); // (no learning section to go back to: no Replay)
     t.setAttribute('aria-label', line);
     t.replaceChildren(...line.split(/\s+/).filter(Boolean).map((word) => { // (its words: each drops in on its own)
       const w = document.createElement('span'), f = document.createElement('span');
@@ -4175,17 +4179,19 @@ const EndCard = {
     words.forEach((w, i) => tl.call(() => this.twinkle(w), null, T0 + i * GAP + D * 0.62));
     tl.call(() => { this.float = gsap.to(t, { y: -6, duration: 1.7, ease: 'sine.inOut', yoyo: true, repeat: -1 }); }, null, T0 + words.length * GAP + D);
     // the buttons, one after the other: each pops up out of the deck (from small, overshooting a little) and settles;
-    // Play again with the start screen's Play sound and a puff of glitter off its ends, Home softer just after it
+    // Play again with the start screen's Play sound and a puff of glitter off its ends, then Replay and Home, softer,
+    // just after it, a beat apart (a pop each)
     const again = $('#againBtn'), home = $('#homeBtn'), B = Math.max(btnAt, T0 + words.length * GAP + D);
-    gsap.set([again, home], { opacity: 0, transition: 'none' }); // (no CSS hover transition while GSAP moves them)
+    const more = [$('#replayBtn'), home].filter((el) => !el.classList.contains('gone')), STAG = 0.12;
+    gsap.set([again, ...more], { opacity: 0, transition: 'none' }); // (no CSS hover transition while GSAP moves them)
     tl.set(b, { opacity: 1 }, B)
       .call(() => b.classList.add('on'), null, B)
       .fromTo(again, { opacity: 0, y: 70, scale: 0.4 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: 'back.out(1.9)', clearProps: 'transform,transition' }, B)
       .call(() => Sound.cork(), null, B + 0.04)
       .call(() => this.puff(again), null, B + 0.3)
-      .fromTo(home, { opacity: 0, y: 60, scale: 0.5 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: 'back.out(1.7)', clearProps: 'transform,transition' }, B + 0.38)
-      .call(() => Sound.pop(0.85), null, B + 0.42)
+      .fromTo(more, { opacity: 0, y: 60, scale: 0.5 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: 'back.out(1.7)', stagger: STAG, clearProps: 'transform,transition' }, B + 0.38)
       .call(() => this.invite(again), null, B + 1.2); // (after puff's own ripple has run out)
+    more.forEach((el, i) => tl.call(() => Sound.pop(el === home ? 0.85 : 0.92), null, B + 0.42 + i * STAG));
   },
   // Play again has popped up: glitter off both its ends (not over its word), and a first, stronger ripple
   puff(el) {
@@ -4259,6 +4265,27 @@ function goHome() {
   Sound.click();
   try { sessionStorage.setItem('cq.home', '1'); } catch (e) { /* (no storage: the tutorial shows again) */ }
   location.reload();
+}
+// Replay: the whole game again, from the learning section (the user, 17 Dec 2026: "add a replay button in last whole
+// game user tap then again learning section come"). The end screen fades out onto the learning's own dark, its music
+// with it, and the page starts again from that dark as it first did: the learning section's start screen and its Play,
+// the whole learning, the board's two lines, then the cannon game. Only the tutorial isn't shown again in this visit
+// (as after Play again and Home: cq.replay, boot). A test link's ?learn=0 is dropped, so the learning does come.
+// GSAP, opacity only, ease-in as it leaves; under reduced motion it is a cut
+const REPLAY_FADE = Motion.DUR.SLOW;
+function replayAll() {
+  if (G.state === 'leaving') return; // (one tap is enough)
+  G.state = 'leaving';
+  Sound.click(); VO.stop(); Fireworks.stop();
+  Music.target = 0; // (it fades out with the screen: Music.update)
+  try { sessionStorage.setItem('cq.replay', '1'); } catch (e) { /* (no storage: the tutorial shows again) */ }
+  document.documentElement.classList.add('replaying');
+  Motion.to($('#viewport'), { opacity: 0, duration: REPLAY_FADE, ease: Motion.EASE.IN, onComplete() {
+    const q = new URLSearchParams(location.search);
+    if (q.get('learn') !== '0') { location.reload(); return; }
+    q.delete('learn'); const s = q.toString();
+    location.replace(location.pathname + (s ? '?' + s : '') + location.hash);
+  } });
 }
 
 // ---- pause ----
@@ -4367,6 +4394,7 @@ function wireInput() {
   $('#fireBtn').addEventListener('pointerdown', (e) => { e.preventDefault(); tapFire(); });
   $('#playBtn').addEventListener('click', onPlay);
   $('#againBtn').addEventListener('click', () => { Sound.click(); restartGame(); });
+  $('#replayBtn').addEventListener('click', replayAll);
   $('#homeBtn').addEventListener('click', goHome);
   // a tap anywhere on the scene while x is being freed skips to the next question (design review: "let a tap skip
   // the celebration")
@@ -4426,6 +4454,7 @@ const Pics = {
 async function boot() {
   Motion.init();
   try { if (sessionStorage.getItem('cq.home')) { sessionStorage.removeItem('cq.home'); G.taught1 = true; G.learned = true; } } catch (e) { /* (no storage) */ } // (back from Home: no tutorial, and no learning section, again)
+  try { if (sessionStorage.getItem('cq.replay')) { sessionStorage.removeItem('cq.replay'); G.taught1 = true; } } catch (e) { /* (no storage) */ } // (from Replay: the learning section again, but not the tutorial)
   // the first screen: the learning section's own start screen (src/38_learn.js: its frame, made at the end of this
   // boot, which doesn't wait on anything before it), or, without the learning, the cannon game's own (startScreen)
   const learn = Learn.wanted();

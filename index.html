@@ -516,6 +516,9 @@ body.dragging,body.dragging *{cursor:grabbing !important}
 #learn.on{opacity:1;pointer-events:auto}
 html.learning,html.learning body{background:#04161c}
 html.learning #viewport{visibility:hidden}
+/* Play again on the end screen: the screen fades out (#viewport's opacity, GSAP) onto this same dark, and the page
+   starts again from it, the learning first (replayAll in src/40_game.js) */
+html.replaying,html.replaying body{background:#04161c}
 /* ---------- first paint: no loading screen. Until the start screen's pictures are in (usually well under a second)
    the screen is just the sky (#viewport's gradient); then the scene fades in and the start screen plays its intro ---------- */
 html:not(.fit) #stage,html:not(.fit) #stageTop{visibility:hidden} /* (until fitStage has scaled it to the screen: no unscaled first frame) */

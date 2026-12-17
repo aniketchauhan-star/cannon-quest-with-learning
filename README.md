@@ -41,11 +41,13 @@ undo operations in reverse order to isolate x.
    says the two lines above, one by one, in your recorded voice.
 4. **The cannon game** starts as before: "Welcome to Cannon Quest!", the scene builds itself, the
    spotlight tutorial, then six rounds.
+5. **The end screen:** "Quest complete.", x dancing, then two buttons: **Play again** and
+   **Home**.
 
-The learning section plays once per visit, like the tutorial: after **Play again** on the end
-screen the next game starts straight away, and **Home** opens the Cannon Quest start screen, whose
-**Play** goes straight to the cannon game. That start screen is also what shows if the `learning/`
-folder is missing.
+**Play again** plays the whole game again: the screen fades out and the page starts again on
+Zippy's start screen, as on the first visit, with only the cannon tutorial left out. **Home** opens
+the Cannon Quest start screen, whose **Play** goes straight to the cannon game. That start screen
+is also what shows if the `learning/` folder is missing; then Play again replays the six rounds.
 
 | Shortcut | What it does |
 |---|---|

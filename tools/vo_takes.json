@@ -61,6 +61,23 @@
   ],
   "cut": "2026-12-16"
  },
+ "tutTapOrb": {
+  "recording": "recordings/new.mp3",
+  "from": 0.0,
+  "to": 3.48,
+  "heard": "tap the minus five orb to free ex",
+  "words": [
+   0.11,
+   0.43,
+   0.53,
+   1.52,
+   2.08,
+   2.19,
+   2.74
+  ],
+  "cut": "2026-12-17",
+  "by": "hand, not tools/vo_split.py (this Mac has no ffmpeg or Vosk): split at the silence between the lines, the words timed by ear from the loudness and zero-crossings every 10 ms; same chain (80 Hz high-pass, one gain to -16 LUFS, limiter at 0.85, 30/80 ms fades), Opus 32 kbps by afconvert, copied into WebM"
+ },
  "voBridge1": {
   "recording": "recordings/3.mp3",
   "from": 0.0,
@@ -258,6 +275,20 @@
    1.44
   ],
   "cut": "2026-12-16"
+ },
+ "voShowHow": {
+  "recording": "recordings/new.mp3",
+  "from": 3.59,
+  "to": 5.198,
+  "heard": "watch how it's done",
+  "words": [
+   0.15,
+   0.63,
+   0.83,
+   1.01
+  ],
+  "cut": "2026-12-17",
+  "by": "hand, not tools/vo_split.py (this Mac has no ffmpeg or Vosk): split at the silence between the lines, the words timed by ear from the loudness and zero-crossings every 10 ms; same chain (80 Hz high-pass, one gain to -16 LUFS, limiter at 0.85, 30/80 ms fades), Opus 32 kbps by afconvert, copied into WebM"
  },
  "voStuck1": {
   "recording": "recordings/2.mp3",

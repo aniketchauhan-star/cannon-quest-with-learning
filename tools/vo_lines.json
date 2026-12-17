@@ -55,10 +55,6 @@
       "voShowHow",
       "voEndAll",
       "voEndMost"
-    ],
-    "missing": [
-      "tutTapOrb",
-      "voShowHow"
     ]
   },
   "when": {

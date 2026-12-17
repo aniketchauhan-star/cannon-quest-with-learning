@@ -95,7 +95,7 @@ first screen. Embedded, the game boots and plays as it does on its own, with thr
 - **`js/embed.js`**, loaded first, tells the page at once that the learning is here (`{ cq: "here" }`).
 - **Play** (`CQ.title.go` in `js/main.js`) tells the page inside the tap (`CQ.embed.play`), so it can
   open its own sound in that same tap, and doesn't ask for full screen (the page decides).
-- **The finale's end** (`js/activities.js`): no Play again. The music and the jungle stop, and the page is
+- **The finale's end** (`js/activities.js`): the music and the jungle stop, and the page is
   told the learning is over (`CQ.embed.done`, `{ cq: "done" }`). The page fades the frame out and the
   cannon game starts.
 

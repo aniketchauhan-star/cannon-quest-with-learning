@@ -11,10 +11,7 @@
 
   // ------------------------------------------------------------------ icons
   const ICON = {
-    restart:
-      '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M38 24a14 14 0 1 1-4.1-9.9" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><path d="M29 6l9 8-11 5z" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>',
     next: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15 8l26 16-26 16z" fill="currentColor" stroke="#6B3E00" stroke-width="3.5" stroke-linejoin="round"/></svg>',
-    back: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M33 8L7 24l26 16z" fill="currentColor" stroke="#6B3E00" stroke-width="3.5" stroke-linejoin="round"/></svg>',
   };
   CQ.ICON = ICON;
   // A gem from elements.png, picked by a word's colour (see CONTENT.words).
@@ -792,7 +789,7 @@
   //   advance 'none': show + speak and return at once (an instruction while the child acts)
   // With the voice off, the caption gets time to be read instead. The clock stops while a menu is open,
   // the page is hidden, or the child is replaying the line (🔊). Teachers can skip ahead with → (or a
-  // presenter clicker); notebook pages also have Back. Resolves 'next', or 'back' when Back was pressed.
+  // presenter clicker). Resolves 'next'.
   //   opts.quiet: a prompt brought back after a hint is shown again but not said again
   CQ.say = async function (id, opts) {
     opts = opts || {};
@@ -811,7 +808,7 @@
     if (advance === "none") return null;
     const words = text.split(/\s+/).length;
     const busy = () => CQ.caption.busy;
-    const skip = CQ.next.listen({ back: opts.back });
+    const skip = CQ.next.listen();
     const timeline = (async () => {
       const t0 = performance.now();
       const r = await speech;
@@ -827,39 +824,35 @@
     timeline.catch(() => {}); // a skipped or cancelled step has nothing left to do
     try {
       const res = await CQ.run.when(Promise.race([skip.promise, timeline]));
-      if (res !== "next") CQ.audio.stopSpeech(); // skipped ahead or went back
-      return res === "back" ? "back" : "next";
+      if (res !== "next") CQ.audio.stopSpeech(); // skipped ahead
+      return "next";
     } finally {
       CQ.next.unlisten(skip.id);
     }
   };
 
-  // ------------------------------------------------------------------ pacing: Next, → and Back
+  // ------------------------------------------------------------------ pacing: Next and →
   // Narrated screens move on by themselves (see CQ.say). The Next button (bottom right) is shown only in
   // practice, once an equation is solved, for the next one (asked 2026-11-23: "no need to tap always in the
   // next button… need next button only 6 questions"; js/flow.js and activityPractice), at the end of the
   // sort activity and of the quick recap (asked 2026-12-17: waitForNext in js/activities.js), and all the
   // time in a test build (?qa=1). While a line is on it moves on to the next line at once (so do → and PageDown);
-  // at any other moment it goes on to the next part of the quest (CQ.flow.next). On formula screens Back
-  // (or ←) goes back a line.
+  // at any other moment it goes on to the next part of the quest (CQ.flow.next). There is no Back button
+  // (asked 2026-12-17: "in learning section back button is come please remove that"; it was at the bottom
+  // left of the formula screens, and ← went back a line there too).
   CQ.qa = new URLSearchParams(location.search).get("qa") === "1";
   CQ.next = {
     seq: 0,
     build(ui) {
-      this.backBtn = button("wbtn back-btn hidden", "", C().ui.back, ui, () => this.fire("back"));
       this.nextBtn = button("btn-wood next-btn hidden", `<span>${C().ui.next}</span>`, C().ui.next, ui, () => this.tapNext());
       this.resolver = null;
-      this.allowBack = false;
       window.addEventListener("keydown", (e) => {
         if (CQ.pauser.count) return; // a menu, Word Treasure or a question is open
         if (e.key === "ArrowRight" || e.key === "PageDown") this.fire("next");
-        if (e.key === "ArrowLeft" || e.key === "PageUp") this.fire("back");
       });
     },
-    listen(opts) {
+    listen() {
       const id = ++this.seq;
-      this.allowBack = !!(opts && opts.back);
-      this.backBtn.classList.toggle("hidden", !this.allowBack);
       const promise = new Promise((res) => (this.resolver = res));
       return { id, promise };
     },
@@ -894,16 +887,13 @@
     },
     clear() {
       this.resolver = null;
-      this.allowBack = false;
-      this.backBtn.classList.add("hidden");
     },
-    fire(what) {
+    fire() {
       if (!this.resolver) return;
-      if (what === "back" && !this.allowBack) return;
       CQ.audio.play("ui.tap");
       const r = this.resolver;
       this.resolver = null;
-      r(what === "back" ? "back" : "skip");
+      r("skip");
     },
     // How long a screen stays after its line has been read, so children can look at it.
     lookTime(words) {

@@ -973,11 +973,11 @@
   // said, the things it names come with their words, and the child's turn begins when it has ended (asked
   // 2026-11-26: "make sure the things will happen when the voice end then user can do interaction"). The
   // hint hand (CQ.hand) and the idle help (CQ.idle) wait for it too. Always there: the question bar (a tap
-  // hears the line again), Back, open panels and the title screen; Next too in a test build (?qa=1), and
+  // hears the line again), open panels and the title screen; Next too in a test build (?qa=1), and
   // → / PageDown for teachers. A press begun while a line was being said is not taken when it ends either
   // (its click). With the voice off there is nothing to wait for.
   CQ.turn = {
-    FREE: "#title, #modal, .caption, .back-btn",
+    FREE: "#title, #modal, .caption",
     // the child may act now: no line is being said (or a panel is open, and the story waits anyway)
     open() {
       return !CQ.audio.speaking() || !!(CQ.pauser && CQ.pauser.count);

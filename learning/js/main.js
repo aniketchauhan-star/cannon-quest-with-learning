@@ -552,8 +552,8 @@
   // own: its loading screen, then its title screen and its opening. Its Play tells the page at once, inside
   // the tap (play: called straight into the page where the browser allows it, one origin, and said as a
   // message too), so the page can open its own sound in that same tap; then the story begins as ever (at the
-  // intro, or a chapter link's chapter, ../index.html#L5). At the finale's end, where Play again would come,
-  // the page is told the learning is over (done) and takes it from there.
+  // intro, or a chapter link's chapter, ../index.html#L5). At the finale's end the page is told the
+  // learning is over (done) and takes it from there.
   // Messages to the page: { cq: "here" (js/embed.js, as the page begins to load) | "hello" | "play" | "done" }.
   const EMBED = params.get("embed") === "1" && window.parent !== window;
   CQ.embed = !EMBED

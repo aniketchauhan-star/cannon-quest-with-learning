@@ -54,7 +54,6 @@ window.IMAGES = {
   pillGreen: { src: "assets/elements/pillGreen.webp", w: 287, h: 102 },
   pillWood: { src: "assets/elements/pillWood.webp", w: 281, h: 102 },
   tile: { src: "assets/elements/tile.webp", w: 134, h: 133 },
-  btnBack: { src: "assets/elements/btnBack.webp", w: 154, h: 149 },
   btnClose: { src: "assets/elements/btnClose.webp", w: 154, h: 149 },
   gemYellow: { src: "assets/elements/gemYellow.webp", w: 105, h: 102 },
   gemOrange: { src: "assets/elements/gemOrange.webp", w: 106, h: 102 },

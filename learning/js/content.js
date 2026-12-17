@@ -181,8 +181,7 @@ window.CONTENT = {
     // Practice: try a few equations (the words for each equation are in `practice` below)
     "p-intro": "You've helped Zippy find the crowns' masses. Now try a few equations!",
 
-    // Finale (heard, not shown in the question bar: Zippy dances; the title and the replay button are
-    // in `finale`, below)
+    // Finale (heard, not shown in the question bar: Zippy dances; the title is in `finale`, below)
     "fin-1": "Quest complete! Zippy collected all crowns, and Grumble's still snoring!",
   },
 
@@ -203,7 +202,6 @@ window.CONTENT = {
 
   ui: {
     tryWord: "Try", // the check's "Try x = 4" (review, 2026-11-13); it fades as the try's verdict comes (2026-11-18)
-    back: "Back",
     next: "Next",
     tried: "Tried",
     level: "Level",
@@ -441,10 +439,9 @@ window.CONTENT = {
 
   // The finale's words (asked 2026-11-18: "add a mission complete in a magical way in upper side…
   // monkey is dancing for 7 to 8 seconds. And then replay button will come in between"): the title across
-  // the top, and the button that plays the quest again from the start
+  // the top. (Its Play again button was taken off on 2026-12-17: "and replay button also".)
   finale: {
     title: "Mission Complete!",
-    replay: "Play again",
     // (the design review's results row, "Crowns", "Equations solved", "Words learned", was taken off:
     // user, 2026-11-25)
   },

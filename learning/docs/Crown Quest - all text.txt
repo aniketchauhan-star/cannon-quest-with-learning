@@ -489,7 +489,6 @@ On screen: x = ?  (7, 2, 5, 9)   [Child chooses what it equals]
 ======== FINALE: QUEST COMPLETE ========
 Narrator (voice only, no caption): Quest complete! Zippy collected all crowns, and Grumble's still snoring!   [Zippy dances]
 On screen: Mission Complete!   [Title across the top]
-Button: Play again   [Plays the quest again from the start]
 
 ======== ANY TIME ========
 Grumble (comic word): Zzz…   [Child taps Grumble]
@@ -518,7 +517,6 @@ On screen: Solution: A value that makes an equation true. Example: x = 5   [A wo
 
 ======== OTHER BUTTONS AND WORDS ========
 On screen: Next
-On screen: Back
 On screen: Level
 On screen: Practice
 On screen: Tried

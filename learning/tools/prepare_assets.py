@@ -486,10 +486,10 @@ ELEMENT_ROWS = [
      "flame", "sparkle", "dust", "hand"],
 ]
 # Pieces the game no longer shows: the old gold balance (beam, pan, stand and its = / ≠ medals; the
-# balance is now cut from "new balance .png"), the corner buttons, level sign, speaker, scroll, torch
+# balance is now cut from "new balance .png"), the corner buttons, the Back button, level sign, speaker, scroll, torch
 # flame, closed chest and the old pedestal. They are still cut, so the rows line up, but not written.
 UNUSED_ELEMENTS = {"beam", "pan", "stand", "medalGreen", "medalRed", "chestClosed", "pedestal", "scroll", "levelSign",
-                   "btnGem", "btnRestart", "btnMenu", "btnSound", "flame"}
+                   "btnGem", "btnRestart", "btnMenu", "btnBack", "btnSound", "flame"}
 
 
 def _label(w, h, solid):

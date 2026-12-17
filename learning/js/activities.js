@@ -803,7 +803,7 @@
       e.remove();
       return { at, size };
     },
-    // Run a list of beats with Next / Back. opts.lower: the equation sits lower on the screen (review,
+    // Run a list of beats, one line after another. opts.lower: the equation sits lower on the screen (review,
     // 2026-11-07: "It can be little below"), for the runs with little written under it (the words, the
     // linear equation); trying values fills the screen under it, so that run keeps it higher.
     // opts.landed: an equation on screen that has glided to where this one stands (placeOf), which the
@@ -811,17 +811,13 @@
     async run(beats, opts) {
       this.content.classList.toggle("lower", !!(opts && opts.lower));
       this.landing = (opts && opts.landed) || null;
-      let i = 0;
-      while (i < beats.length) {
-        const b = beats[i];
+      for (const b of beats) {
         this.lineText = CQ.T(b.id, b.vars); // what the line says (things can wait for a word of it)
         if (b.clear) await this.clearRows(); // (the working so far fades away first)
         this.render(b.s);
         if (b.before) await this.before(b.before);
         if (b.gem && !CQ.gems.have.has(b.gem)) CQ.gems.collect(b.gem);
-        const r = await CQ.say(b.id, { back: i > 0, vars: b.vars });
-        i += r === "back" ? -1 : 1;
-        if (i < 0) i = 0;
+        await CQ.say(b.id, { vars: b.vars });
       }
     },
   };
@@ -2548,20 +2544,19 @@
   // top. And monkey is dancing for 7 to 8 seconds. And then replay button will come in between. And
   // nothing"): "Mission Complete!" drops in across the top letter by letter, each with a little burst of
   // sparkles, stars twinkling round it and a wave of light running through its letters now and then; he
-  // dances for four bars (8 s), then holds his pose, fist up and laughing; and the Play again button pops
-  // up between the title and his crown, breathing gently, to play the quest again from the start.
-  // Nothing else (and no corner buttons, as everywhere since 2026-12-17).
+  // dances for four bars (8 s), then holds his pose, fist up and laughing, and the screen stays. There is
+  // no Play again button any more (asked 2026-12-17, after the Back button: "and replay button also"; it
+  // popped up under him and started the quest again from the intro). Nothing else (and no corner
+  // buttons, as everywhere since 2026-12-17).
   // Smooth: the frames sit side by side on one strip behind a window, and the strip slides (transform
   // only: nothing is redrawn), each frame landing on a whole pixel; the frame on show is worked out from
   // the clock at every screen refresh, so a late refresh never slows the dance or puts it out of step.
   // The magic runs as browser animations (transform and opacity). With Reduced motion he stands still,
   // laughing, and the magic is held lit.
   const DANCE = {
-    x: 960, // stage px: the middle of his cell, between his feet (in the middle, with Play again at the
-    // bottom centre under him: design review, 2026-11-23, "Move it to the bottom centre"). Since
-    // 2026-11-25 nothing else is on the screen with him (user: remove the results row and the balance
-    // behind him, "and do this nicely"), so he is a little bigger again and fills the room between the
-    // title and the button...
+    x: 960, // stage px: the middle of his cell, between his feet (in the middle). Since 2026-11-25
+    // nothing else is on the screen with him (user: remove the results row and the balance behind him,
+    // "and do this nicely"), so he is a little bigger again and fills the room under the title...
     y: 888, // ...and the paving under them
     scale: 1.2,
     beat: 250, // ms a frame: an eighth note of the finale music (120 BPM, js/audio.js)
@@ -2578,11 +2573,8 @@
   const BAR = 2000; // ms: a bar of the finale music (8 frames); a sparkle burst on each
   const DANCE_FOR = 4 * BAR; // he dances four bars ("7 to 8 seconds"), then holds his pose
   const TITLE = { x: 960, y: 150 }; // "Mission Complete!": its middle, across the top, clear of the corner buttons
-  // Play again at the bottom centre, under him (design review, 2026-11-23: "The Play Again button sits
-  // between the title and Zippy's crown, so the screen feels crowded. Move it to the bottom centre"). (The
-  // review's results row under the title, the crowns, the equations solved and the words learned on
-  // wooden plaques, was taken off: user, 2026-11-25.)
-  const AGAIN = { x: 960, y: 990 };
+  // (The design review's results row under the title, the crowns, the equations solved and the words
+  // learned on wooden plaques, was taken off: user, 2026-11-25.)
   // stars twinkling round the title, from its middle (stage px), clear of its letters
   const TITLE_STARS = [[-640, -50], [655, -40], [-590, 70], [600, 75], [-700, 20], [710, 25]];
 
@@ -2611,10 +2603,10 @@
     const show = (f) => (strip.style.transform = `translate3d(${-(f - 1) * fw}px, 0, 0)`);
     show(still ? DANCE.still : 1);
     const front = CQ.el("div", "finale-magic", wrap); // in front: the stars
-    [back, shadow, fig, front].forEach((e) => e.setAttribute("aria-hidden", "true")); // (only the title and the button are read)
+    [back, shadow, fig, front].forEach((e) => e.setAttribute("aria-hidden", "true")); // (only the title is read)
 
     // "Mission Complete!" across the top, its letters waiting to drop in (the name titles' gold letters in
-    // a dark edge: CQ.nameBurst's look), and the Play again button, waiting for the dance to end
+    // a dark edge: CQ.nameBurst's look)
     const c = C().finale;
     const title = CQ.el("div", "nameburst orange finale-title", wrap);
     title.setAttribute("role", "heading");
@@ -2754,21 +2746,6 @@
         ], 2200, -(i * 380) - 1400);
       });
     };
-    // Play again pops up at the bottom, under him, with a burst of sparkles, and breathes gently (CSS) to
-    // be tapped: the quest starts again from the beginning.
-    const againIn = () => {
-      const holder = CQ.el("div", "finale-again", wrap);
-      CQ.pos(holder, AGAIN.x, AGAIN.y);
-      const btn = CQ.button("btn-wood fin-again", `${CQ.ICON.restart}<span>${c.replay}</span>`, c.replay, holder, () => {
-        btn.disabled = true;
-        CQ.audio.play("ui.tap");
-        CQ.flow.chapter("intro");
-      });
-      CQ.audio.play("ui.pop");
-      CQ.anim(holder, [{ scale: "0.3", opacity: 0 }, { scale: "1", opacity: 1 }], { duration: 520, easing: CQ.EASE.back, keep: false, essential: true }).then(() => holder.classList.add("on"));
-      if (!still) CQ.fx.sparkle(front, AGAIN.x, AGAIN.y, 14, 220);
-    };
-
     // his sheet ready to show (it is loaded with the game; this only waits for it on a slow device)
     if (strip.decode) await CQ.run.when(strip.decode().catch(() => {}));
 
@@ -2806,7 +2783,7 @@
     titleIn();
     await CQ.run.wait(300);
     // he laughs, then the narrator (not in the question bar: only the title is written on this screen);
-    // the voice goes on by itself, the button doesn't wait for it
+    // the voice goes on by itself, the pose doesn't wait for it
     (async () => {
       CQ.audio.play("zippy.win", { volume: 1.3 });
       await CQ.run.wait(Math.max(0, ((C().audio && C().audio.winLaugh) || 1.2) * 1000 - 300));
@@ -2814,16 +2791,15 @@
       await CQ.run.when(CQ.audio.speak(CQ.speakable(text), { who: "narrator", line: text }));
       // (no Grumble here: his snore after the line went with him, user 2026-11-25)
     })().catch(() => {}); // (cancelled: another screen was chosen)
-    // the dance over (with Reduced motion he stands still meanwhile), he strikes his pose; then Play again
+    // the dance over (with Reduced motion he stands still meanwhile), he strikes his pose
     await CQ.run.when(danceOver);
     const left = DANCE_FOR - (performance.now() - danceStart);
     if (still && left > 0) await CQ.run.wait(left);
     if (!still) CQ.anim(fig, [{ transform: "scale(1)" }, { transform: "scale(1.07)", offset: 0.4 }, { transform: "scale(1)" }], { duration: 460, easing: "ease-out", keep: false, essential: true });
     await CQ.run.wait(500);
-    // (the learning section of Cannon Quest, embedded in its page: no Play again; the page is told the
-    // learning is over, and the cannon game comes: CQ.embed in js/main.js)
+    // (the learning section of Cannon Quest, embedded in its page: the page is told the learning is over,
+    // and the cannon game comes: CQ.embed in js/main.js; on its own, the screen stays as it is)
     if (CQ.embed) CQ.embed.done();
-    else againIn();
-    await CQ.run.when(new Promise(() => {})); // the screen stays: Play again ends it
+    await CQ.run.when(new Promise(() => {})); // the screen stays
   };
 })();

@@ -79,7 +79,7 @@
         if (!(e instanceof CQ.CancelError)) console.error(e);
       }
     },
-    // Start a chapter from its beginning (chapter links, Play again). goto() on its own
+    // Start a chapter from its beginning (chapter links). goto() on its own
     // carries on where the child left off (the practice equations remember which one was next).
     chapter(cp, opts) {
       CQ.store.set("practiceAt", 0);

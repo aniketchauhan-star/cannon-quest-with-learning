@@ -1278,7 +1278,7 @@ html[data-shade] .stage-edge::after {
   z-index: 21;
 }
 
-/* ---------------------------------------------------------------- round buttons (Back, Close) */
+/* ---------------------------------------------------------------- round buttons (Close) */
 .wbtn {
   position: absolute;
   width: 100px;
@@ -1294,13 +1294,6 @@ html[data-shade] .stage-edge::after {
 }
 .wbtn:active {
   transform: translateY(5px);
-}
-.back-btn {
-  background-image: url(assets/elements/btnBack.webp);
-  left: 28px;
-  top: 948px;
-  width: 106px;
-  height: 106px;
 }
 .btn-wood {
   display: inline-flex;
@@ -3330,38 +3323,6 @@ body.solving .eb-row.final {
 .finale-title .nb-ch {
   -webkit-text-stroke: 15px var(--nb-ink);
 }
-/* Play again at the bottom centre, under Zippy (design review, 2026-11-23; it stood between the title and
-   his crown): it pops up, then breathes gently */
-.finale-again {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  display: flex;
-  gap: 26px;
-  pointer-events: auto;
-  z-index: 14;
-}
-.finale-again.on .fin-again {
-  animation: againBreath 1.1s ease-in-out infinite alternate;
-}
-.finale-again .btn-wood {
-  height: 112px;
-  min-width: 330px;
-  font-size: 52px;
-  filter: drop-shadow(0 0 14px rgba(255, 216, 77, 0.7)) drop-shadow(0 8px 6px rgba(0, 0, 0, 0.35));
-}
-.finale-again .btn-wood svg {
-  width: 58px;
-  height: 58px;
-}
-@keyframes againBreath {
-  from {
-    scale: 1;
-  }
-  to {
-    scale: 1.06;
-  }
-}
-
 /* ---------------------------------------------------------------- A quick recap (four panels)
    One equation at a time, big in the middle (.center), its sentence right under it; when it is done it
    goes to its own corner, small and faded (.parked: 1 top left, 2 top right, 3 bottom left, 4 bottom
@@ -4944,14 +4905,14 @@ html.reduced-motion .thought.tip .ms-alarm {
 
 /* While a line is being said the game takes no tap or drag yet (CQ.turn, js/engine.js: the child's turn
    comes when the voice has ended): nothing in it shows a grab or pointer cursor meanwhile, except what is
-   always there (the question bar, Back). */
+   always there (the question bar). */
 .vo-on #world,
 .vo-on #world *,
 .vo-on #overlay *,
 .vo-on #ui * {
   cursor: default !important;
 }
-.vo-on #ui :is(.caption, .back-btn),
-.vo-on #ui :is(.caption, .back-btn) * {
+.vo-on #ui .caption,
+.vo-on #ui .caption * {
   cursor: pointer !important;
 }

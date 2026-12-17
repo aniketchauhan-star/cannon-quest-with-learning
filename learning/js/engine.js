@@ -555,10 +555,11 @@
         /* a browser without it keeps its page as it is */
       }
     },
-    // A light mode for slow devices: no blur behind a "look here" or a formula screen (the dark fade
-    // stays), and no idle motion in the background. Chosen at once on a phone (a touch screen under
-    // 600 px on its short side: there the blur costs the most and shows the least) or a device with
-    // little memory or few cores, or later if the game keeps running below about 40 frames a second.
+    // A light mode for slow devices: no idle motion in the background, and behind a "look here", a
+    // formula screen or an activity the blurred scene rests, so its blur is drawn once (it blurs all
+    // the same: asked 2026-12-17, "please apply blur"; until then light mode left it sharp under the
+    // dark fade). Chosen at once on a phone (a touch screen under 600 px on its short side) or a device
+    // with little memory or few cores, or later if the game keeps running below about 40 frames a second.
     lite(on) {
       document.documentElement.classList.toggle("lite", on !== false);
     },

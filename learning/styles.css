@@ -4534,11 +4534,12 @@ html.lite #title .t-drift {
 }
 
 /* ---------------------------------------------------------------- light mode (slow devices: CQ.screen.lite) */
-html.lite #world > .layer.soft {
-  filter: none;
-}
-html.lite #world > .bg-scene.soft {
-  transform: none;
+/* The scene still blurs behind an activity, a formula screen or a look-here moment (asked 2026-12-17,
+   with the sort activity on a sharp jungle: "why blur is not available please apply blur"; until then
+   light mode left the scene sharp under the dark fade). To keep it cheap, everything in a blurred layer
+   rests meanwhile, so the browser draws the blur once instead of every frame. */
+html.lite #world > .layer.soft * {
+  animation-play-state: paused;
 }
 html.lite .bg-scene *,
 html.lite .bar-slot .gbar,

@@ -163,7 +163,7 @@
         { type: "bar", value: 4, slot: "extra" },
       ]);
       CQ.balance.evaluate({ instant: true });
-      CQ.balance.setSign("2 × 7 + 4 = 18");
+      CQ.balance.setSign("(2 × 7) + 4 = 18");
     }
   }
 
@@ -1950,7 +1950,7 @@
         await swapAfterCheck(7, { oneOfTwo: true, sign: false });
         say("l9-give2", { advance: "none" });
         askBars();
-      } else await swapAfterCheck(7, { sign: "2 × 7 + 4 = 18", firstTry: missed === 0 });
+      } else await swapAfterCheck(7, { sign: "(2 × 7) + 4 = 18", firstTry: missed === 0 });
     }
   }
 

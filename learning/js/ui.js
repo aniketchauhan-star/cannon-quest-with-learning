@@ -2036,9 +2036,12 @@
       // baseline: LHS = 15 + 8 = 23 (review, 2026-11-19: "23 is equal to should same line in 15 is equal
       // to"; = 23 put on a line of its own under it, left of 15 + 8, was turned down the same day:
       // "Please don't do this like this… in all game").
+      // Level 9's two crowns: the product in brackets, LHS = (2 × 7) + 4, its ) a piece of its own
+      // after the value, close against it (styles.css, .cp-close) (review, 2026-12-17: brackets drawn
+      // round 2 × 7).
       this.lhs.className = "cp-side lhs";
       this.rhs.className = "cp-side rhs";
-      this.lhs.innerHTML = `<span class="lab"><span class="ln">${U.lhs}</span><span class="op e0">=</span><span class="ex">${k > 1 ? `<span class="op"><span class="cn">${k}</span> ×</span>` : ""}<span class="xslot"><i class="v">x</i></span><span class="op">+ <span class="cn">${eq.a}</span></span></span></span><span class="op e1">=</span><span class="rest"><span class="eqv"><button type="button" class="blank" data-k="lhs" aria-label="${U.lhsValue}">?</button></span></span>`;
+      this.lhs.innerHTML = `<span class="lab"><span class="ln">${U.lhs}</span><span class="op e0">=</span><span class="ex">${k > 1 ? `<span class="op">(<span class="cn">${k}</span> ×</span>` : ""}<span class="xslot"><i class="v">x</i></span>${k > 1 ? `<span class="op cp-close">)</span>` : ""}<span class="op">+ <span class="cn">${eq.a}</span></span></span></span><span class="op e1">=</span><span class="rest"><span class="eqv"><button type="button" class="blank" data-k="lhs" aria-label="${U.lhsValue}">?</button></span></span>`;
       this.rhs.innerHTML = eq.rhsGiven
         ? `<span class="lab"><span class="ln">${U.rhs}</span></span><span class="op e1">=</span><span class="rest"><span class="ex"><span class="op">${CQ.num(eq.b)}</span></span></span>`
         : `<span class="lab"><span class="ln">${U.rhs}</span></span><span class="op e1">=</span><span class="rest"><span class="eqv"><button type="button" class="blank" data-k="rhs" aria-label="${U.rhsValue}">?</button></span></span>`;

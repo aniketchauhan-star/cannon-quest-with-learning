@@ -2946,6 +2946,11 @@ body.checking .cp-side.lhs .lab {
 body.checking .cp-side .rest {
   white-space: nowrap;
 }
+/* Level 9's (2 × 7) + 4: the ) close against the value before it, as the ( is against the 2, not a
+   piece's gap away (review, 2026-12-17: brackets round 2 × 7; js/ui.js, checkPanel.show) */
+body.checking .cp-side .ex > .cp-close {
+  margin-left: -16px;
+}
 /* the equation itself, kept in sight at the top all through the check (reviews, 2026-11-08 and 11-20),
    big, the heading of the screen, written with its own plain spacing (asked 2026-11-20: "Do not make a
    spacing on x + 3 = 9, just make it bigger", the user's choice D, 144 px; it was 96 px spread out over

@@ -26,4 +26,21 @@
 /learning/README.md
 /learning/.claude
 /learning/.gitignore
+# files the game never loads (checked against src/, learning/ and index.html, 16 Dec 2026): a second music
+# track (src/20_audio.js TRACKS plays only battle.webm), the four orb colours OP_ART leaves out
+# (src/10_core.js: '+' 4, '-' 3, '*' 2, '/' 0; ship the others again if OP_ART changes), older start-screen
+# and button pictures, and the learning section's unused star
+/assets/music/newshoes 2.webm
+/assets/img/ball_1.webp
+/assets/img/ball_5.webp
+/assets/img/ball_6.webp
+/assets/img/ball_7.webp
+/assets/img/t_cage.webp
+/assets/img/t_cage_front.webp
+/assets/img/t_x.webp
+/assets/img/x_free.webp
+/assets/img/sound.webp
+/assets/img/pause.webp
+/assets/img/play.webp
+/learning/assets/props/star.webp
 .DS_Store

@@ -473,7 +473,9 @@ const Caption = {
 // that have a clip; VO_WORDS, when each word of a clip starts. A line with no clip yet (its words changed, the new
 // ones not recorded: the user's new lines, 27 Nov 2026) is not voiced, but its words still come on the board, at a
 // speaking pace, so the game's text is always there; its voice joins once it is recorded. A clip the browser can't
-// play is the same: no voice, the board's words at a speaking pace. Sound off: no voice, no board.
+// play is the same: no voice, the board's words at a speaking pace. Sound off: no voice, no board. Every line plays
+// on the voice's one player, opened by the first tap (VO.open, below), so a browser that wants a tap before a page
+// makes a sound (Safari, an iPhone or iPad, autoplay blocked) still says every line.
 // Every clip plays a little slower than it was read (VO.RATE, the user, 25 Nov 2026: "I want slow voice… in all I
 // want in slow voice"), its pitch kept, so it is still the same natural voice, only calmer. The board's words keep
 // time with it (they follow the clip's own clock).
@@ -538,8 +540,47 @@ const VO = {
   // lifts the board away, playShots: "Tap fire wala instruction fire ke baad hta dena"). Every other line lifts away
   // a moment after it has been said (Caption.said)
   KEEP: /^tutTap/,
-  token: 0, missing: new Set(), cur: null, finish: null, busy: null,
+  token: 0, missing: new Set(), cur: null, finish: null, busy: null, el: null, isOpen: false,
   has(key) { return typeof VO_FILES !== 'undefined' && VO_FILES.includes(key) && !this.missing.has(key); },
+  // ---- the voice's one player (the user, 18 Dec 2026: "Welcome to Cannon Quest… all the voices should come") ----
+  // Every line plays on this one <audio>. A browser that lets a page make a sound only from a tap on it (Safari, every
+  // browser on an iPhone or iPad, Brave or Chrome set to block autoplay) refused a new player made for each line: the
+  // taps before the cannon game all land in the learning section's frame, never on this page, so the two lines after
+  // the learning, the welcome and the tutorial were silent, and each refused line was then left out for the whole
+  // visit. Such a browser lets a player that has once been played in a tap play again later, on its own: open() plays
+  // a moment of silence on it inside the first tap that reaches this page (the learning's Play: its onTap, learnFirst;
+  // the start screen's Play: onPlay; or any tap or key here: listen). The learning section does the same with its own
+  // player (learning/js/voice.js, CQVoice.unlock). Only the recordings play: this silence is a few samples of nothing
+  element() {
+    if (!this.el) { const a = (this.el = new Audio()); a.preload = 'auto'; }
+    return this.el;
+  },
+  open() {
+    if (this.isOpen || SILENT) return;
+    const a = this.element();
+    if (this.cur) return; // (a line is on its way: if it plays, the player is open; if it's held back, the next tap opens it)
+    if (!VO.SILENCE) { // 0.01 s of silence, a WAV made here (8 kHz, 16-bit, mono)
+      const n = 80, b = new Uint8Array(44 + n * 2), v = new DataView(b.buffer), w = (o, s) => [...s].forEach((c, i) => (b[o + i] = c.charCodeAt(0)));
+      w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+      v.setUint32(24, 8000, true); v.setUint32(28, 16000, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 2, true);
+      VO.SILENCE = 'data:audio/wav;base64,' + btoa(String.fromCharCode(...b));
+    }
+    if (a.src === VO.SILENCE && !a.paused) return; // (opening already, from this same tap)
+    a.onended = a.onerror = a.onplaying = null;
+    a.src = VO.SILENCE;
+    try {
+      const p = a.play();
+      const done = () => { if (a.src === VO.SILENCE) this.isOpen = true; };
+      if (p && p.then) p.then(done, () => {}); else done();
+    } catch (e) { /* (the next tap tries again) */ }
+  },
+  // every tap or key on this page opens the player, until it is open
+  listen() {
+    if (SILENT) return;
+    const evs = ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'];
+    const tap = () => { if (this.isOpen) { for (const e of evs) removeEventListener(e, tap, true); return; } this.open(); };
+    for (const e of evs) addEventListener(e, tap, true);
+  },
   // say a line by key: its recorded clip, and the board, whose words come as they are said (and which lifts away a
   // moment after: Caption.said); resolves when it has been said, or at once when stopped. No clip yet (or a clip that
   // fails): the board's words come at a speaking pace, unvoiced. Sound off: no board, the pause stays
@@ -560,15 +601,22 @@ const VO = {
       if (SILENT || !clip) { if (shown) Said.go(); wait(est).then(finish); return; } // a test robot (no sound), or a line not recorded yet: its board runs as if spoken
       if (Sound.muted) { wait(est).then(finish); return; }
       wait(est + 2.5).then(finish); // (in case a clip's 'ended' never comes)
-      let a = null;
-      const fail = () => { // a clip that can't play: the line's pause still runs its course, unvoiced (its board too)
-        this.missing.add(key); if (Said.clip === a) Said.clip = null;
+      let a = null, failed = false;
+      // a clip that can't play: the line's pause still runs its course, unvoiced (its board too). Only a clip that is
+      // broken or not there is left out from then on; one the browser held back (NotAllowedError: no tap has opened
+      // the player yet) is tried again the next time its line comes
+      const fail = (err) => {
+        if (failed || my !== this.token) return;
+        failed = true;
+        if (!err || err.name !== 'NotAllowedError') this.missing.add(key);
+        if (Said.clip === a) Said.clip = null;
+        this.cur = null; // (nothing of it to pause or resume; and the next tap may open the player)
         Said.go();
-        if (a && this.cur === a && !done) wait(Math.max(0, est - (performance.now() - t0) / 1000)).then(finish);
+        if (!done) wait(Math.max(0, est - (performance.now() - t0) / 1000)).then(finish);
       };
-      a = I18n.say(key, { onended: finish, onerror: fail, rate: this.RATE });
-      a.addEventListener('playing', () => { if (this.cur === a && !done) Said.go(a); });
-      this.cur = a;
+      const playing = () => { if (my === this.token && !done) { this.isOpen = true; Said.go(a); } };
+      a = this.cur = this.element();
+      I18n.say(key, { el: a, onended: finish, onerror: fail, onplaying: playing, rate: this.RATE });
     });
     this.busy = spoken;
     await spoken;

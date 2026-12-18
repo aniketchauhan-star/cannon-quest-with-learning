@@ -14,8 +14,9 @@
  *   T('key')                    the line as text
  *   T('key', { freed: 3 })      {freed} in it filled in
  *   I18n.voice('key')           its clip: assets/VO/<lang>/<key>.webm
- *   I18n.say('key', { onended, onerror, rate })   plays that clip (rate: its
- *                               speed, pitch kept), returns the <audio>
+ *   I18n.say('key', { el, onended, onerror, onplaying, rate })   plays that
+ *                               clip (rate: its speed, pitch kept; el: the one
+ *                               <audio> to play it on, reused), returns the <audio>
  *
  * Static markup is filled by I18n.applyStatic():
  *     data-i18n="key"                       textContent
@@ -84,18 +85,28 @@ var I18n = (function () {
     var lang = VOICE_LANGS.indexOf(_lang) >= 0 ? _lang : 'en';
     return VO_DIR + lang + '/' + key + VO_EXT;
   }
+  /* opts.el: the one <audio> every line plays on, reused (a browser that lets a page sound only after a tap,
+     such as Safari, an iPhone or iPad, or one set to block autoplay, allows a player that has been played in a
+     tap, not a new one for each line). Its handlers are the line's own and go with the next line: each only
+     answers for its own clip. onerror gets the play() refusal (its name: NotAllowedError when the browser held
+     the sound back) or the player's MediaError */
   function say(key, opts) {
     opts = opts || {};
-    var a = new Audio(voice(key));
+    var a = opts.el || new Audio();
+    a.onended = a.onerror = a.onplaying = null;
     a.preload = 'auto';
-    if (opts.rate && opts.rate !== 1) { /* slower (or faster), the voice's pitch kept as recorded */
-      a.preservesPitch = a.mozPreservesPitch = a.webkitPreservesPitch = true;
-      a.defaultPlaybackRate = a.playbackRate = opts.rate;
-    }
-    if (opts.onended) a.addEventListener('ended', opts.onended, { once: true });
-    if (opts.onerror) a.addEventListener('error', opts.onerror, { once: true });
+    var rate = opts.rate || 1;
+    if (rate !== 1) a.preservesPitch = a.mozPreservesPitch = a.webkitPreservesPitch = true; /* slower (or faster), the voice's pitch kept as recorded */
+    a.defaultPlaybackRate = rate; /* (a new src resets the speed to this) */
+    a.src = voice(key);
+    a.playbackRate = rate;
+    var src = a.src;
+    var mine = function (fn) { return function (e) { if (a.src === src) fn(e); }; };
+    if (opts.onended) a.onended = mine(function () { opts.onended(); });
+    if (opts.onerror) a.onerror = mine(function () { opts.onerror(a.error); });
+    if (opts.onplaying) a.onplaying = mine(function () { opts.onplaying(); });
     var p = a.play();
-    if (p && p.catch) p.catch(function (err) { if (opts.onerror && (!err || err.name !== 'AbortError')) opts.onerror(err); });
+    if (p && p.catch) p.catch(function (err) { if (a.src === src && opts.onerror && (!err || err.name !== 'AbortError')) opts.onerror(err); });
     return a;
   }
 

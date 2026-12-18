@@ -785,11 +785,11 @@ function setPaused(p) {
 
 // ---- the first screen: the learning section's start screen, or the cannon game's own ----
 // The learning section comes first (src/38_learn.js), once a visit, and its own start screen is the page's first screen.
-// Inside the tap on its Play, the cannon game's sound is opened too, and the music's player (a tablet only plays sound
-// that a tap started), paused until the cannon game begins; then the rest of the cannon game is fetched, while the
+// Inside the tap on its Play, the cannon game's sound is opened too, the voice's player (VO.open) and the music's (a
+// tablet only plays sound that a tap started), the music paused until the cannon game begins; then the rest of the cannon game is fetched, while the
 // learning plays.
 async function learnFirst() {
-  const learned = await Learn.open(() => { Sound.init(); Sound.wake(); Music.start(); Music.pause(); fetchRest(); });
+  const learned = await Learn.open(() => { Sound.init(); Sound.wake(); VO.open(); Music.start(); Music.pause(); fetchRest(); });
   if (!learned) { startScreen(); return; } // (it never came: the cannon game's own start screen instead)
   // its finale is over: it fades out onto the empty deck, and the question board says the two lines that lead from it
   // into the cannon game, one by one (the user's recording, recordings/3.mp3: "We’ve balanced equations to collect
@@ -821,7 +821,7 @@ async function startScreen() {
 async function onPlay() {
   if (G.state !== 'title') return;
   G.state = 'starting';
-  Sound.init(); Sound.resume(); Music.start(); Sound.startAmbient();
+  Sound.init(); Sound.resume(); VO.open(); Music.start(); Sound.startAmbient();
   flashScreen();
   // zoom-through: the camera punches toward the Play button while the start screen bursts away…
   Stage.camTo({ fx: TL.play.x, fy: TL.play.y, z: 1.15 }, 0.4, Ease.inCubic);
@@ -945,7 +945,7 @@ async function boot() {
   else Learn.sleep(false); // (src/00_head.html asks the same: just in case it was told otherwise)
   // the sound, now, so the start screen can be heard (its own few effects came with the page: js/sfx_title.js).
   // Where the browser still holds the page silent, it wakes on the first tap or key (Sound.listen)
-  Sound.init(); Sound.listen();
+  Sound.init(); Sound.listen(); VO.listen(); // (VO.listen: the voice's player opens on that first tap or key too)
   // lay the scene out at once (it stays hidden, over the plain sky, until its pictures are in)
   Scenery.build(); FX.init(); Stage.init(); Perf.init();
   removeEventListener('resize', fitStage); // (index.html's first fit; the game's Stage keeps the screen fitted from here)
